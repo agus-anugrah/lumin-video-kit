@@ -10,19 +10,25 @@ batch's date, and our own. Every one of our story formats came from a competitor
 
 ## 1. Get the data (no credits: the app already saved it)
 
-`python3 scripts/lumin_batch.py get <code>` runs this for you. On its own:
-`python3 scripts/lumin_batch.py research <code> [--date YYYY-MM-DD] [--refresh]`
+From the **Lumin connector** (editors and admins alike, after `/my-batches` made the job folder):
 
-It writes `<job>/research/`:
-- `research.md`: our top creatives in the 30 days before the date, then the strongest competitor ads in the 14 days
-  before it (at most 2 a brand): days running, copies, where it ranked, offer, landing page, hook, full transcript,
-  copy, and the video and frames on disk.
-- `videos/`, `frames/<ad>/` (6 frames each), `competitor_ads.json`.
+1. Call `competitors`. Give it `topic` with one to three words from the batch's angle or problems in `brief.md`
+   (e.g. `church`, `menopause`, `edges`); leave `days` and `count` alone unless the editor asks.
+2. Save the answer, exactly as it came, to `<job>/research/research.md`, then add two empty sections at the end:
+   `## Findings` and `## Proposed brief`.
+3. For the strongest 4–6 ads (WINNER first), download the video from its link into `<job>/research/videos/` with
+   `curl -L -o`, and pull 6 frames each with `bash scripts/frames.sh <video> <job>/research/frames/<ad>/ 6`. A link that
+   no longer works: skip that ad's frames, keep its transcript.
 
-The brands are the competitors marked "Pull their top ads daily" in the app (Competitors page). The date is the batch's
-launch date (or today). If research ran in the last 3 days it's reused; `--refresh` redoes it.
+What editors get is the competitors' ads only. Lumin's own top ads and their spend or ROAS are for admins: if the
+connector also offers the `hooks` tool (admins), add our top ads from it; otherwise compare against
+`playbook/what-sells.md`.
 
-If it says no competitor ads are saved yet, the daily pull hasn't run: say so in one line and go on with the plan.
+Admins can still run the old script, which also writes our own top ads:
+`python3 scripts/lumin_batch.py research <code> [--date YYYY-MM-DD] [--refresh]`.
+
+If the connector says no competitor ads are saved yet, the daily pull hasn't run: say so in one line and go on with
+the plan.
 
 ## 2. Read it properly
 
@@ -39,7 +45,7 @@ Music-only ads have no transcript: judge them from the frames, or transcribe the
 
 **Findings** (short, plain sentences):
 - What's working for them right now: 3–6 patterns that show up in more than one winner (hooks, formats, offers, looks).
-- What's new: anything we haven't run (compare with our top ads in the same file and `playbook/what-sells.md`).
+- What's new: anything we haven't run (compare with `playbook/what-sells.md`, and our top ads when you have them).
 - What not to copy: claims we can't make, men's products, off-avatar, anything that would break `presets/never.md`.
 
 **Proposed brief**, for this batch's format (its beat map in `playbook/formats/`):

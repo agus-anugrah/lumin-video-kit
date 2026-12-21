@@ -23,18 +23,18 @@ brief + script ─► 0 research ─► 1 plan ─► STOP ─► 2 voiceover �
 references at the plan, Kie at sheets, storyboard, clips and songs). The steps and stops below stay the same, and
 AI Commerce's own one-shot flip is never used.
 
-Start from the batch in the Lumin app when there is one: `python3 scripts/lumin_batch.py get <code>`
-(or part of its name). It creates the job folder with `brief.md` (angle, awareness, funnel, audience,
-format, hooks, files) and `script.txt` (the batch's own script tab), **and runs the research** into
-`research/`. Read all three before planning. The brief and script from the strategist win over the
+Start from the batch in the Lumin app when there is one: **`/my-batches`** (skill `my-batches`). It creates
+the job folder with `brief.md` (angle, awareness, funnel, audience, format, hooks, files, the strategist's notes)
+and `script.txt` (the batch's own script tab), then the research step fills `research/`. Read all three before
+planning. The brief and script from the strategist win over the
 playbook and the research; those fill gaps and power the sell check. No batch:
 `python3 scripts/new_job.py "<ad code or name>" --editor <name>` and ask for the script. Everything for
 this ad lives in that job folder; keep `job.md` current after every step.
 
 ## 0. Research (automatic, no stop)
 
-Load the `research` skill and follow it: read `research/research.md` (competitors' top ads and ours around the
-batch's date, with frames), then write its **Findings** and **Proposed brief**. Show the editor the 5-line summary
+Load the `research` skill and follow it: get the competitors' top ads from the connector into
+`research/research.md` with their frames, then write its **Findings** and **Proposed brief**. Show the editor the 5-line summary
 and go straight on to the plan. If research was skipped or there's no competitor data yet, say so in one line and
 continue.
 
