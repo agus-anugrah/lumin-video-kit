@@ -1,5 +1,13 @@
 {
   "mcpServers": {
+    "lumin": {
+      "type": "http",
+      "url": "https://lumin-app-tau.vercel.app/api/mcp"
+    },
+    "sume": {
+      "type": "http",
+      "url": "https://mcp.sume.com/mcp"
+    },
     "premiere-pro": {
       "command": "premiere-pro-mcp",
       "env": {
