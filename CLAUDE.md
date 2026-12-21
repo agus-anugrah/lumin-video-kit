@@ -31,11 +31,13 @@ Lumin codes: BP = big project (new production) in **VS** (short, 9:16), **VM** (
 Editors start with **`/my-batches`** (skill `my-batches`): the batches assigned to them in the Lumin app, pick one,
 and its brief and script land in a job folder. The `lumin` connector in `.mcp.json` does this with their own Lumin
 sign-in; `sume` is where pictures, clips and audio get made. First time: `/mcp`, sign in to both, click Allow (for Sume,
-leave "Create and spend credits" on).
+leave "Create and spend credits" on). **`/resume`** picks up a job where it stopped; **`/submit`** hands the finished
+batch in (final cut links on its hooks, a note with the Sume spend, on to review) after the editor confirms.
 
 **Move on by yourself** to the next step unless that step costs money (any Sume generation) or its result needs the
 editor's decision. Stops: the batch pick, the plan, the price before every paid generation, the picks among pictures.
-Everything else (pulling, research, assembling, preview, XML, the report back) runs without asking.
+Everything else (pulling, research, assembling, preview, XML, the report back) runs without asking. Submitting to
+the app is a stop too: the editor confirms the links and the note.
 
 ## Rules (every job)
 

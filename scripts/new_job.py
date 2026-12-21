@@ -43,7 +43,7 @@ def main() -> None:
         "## Brief\n\n(what the ad is, angle, who's on screen, length, never-show list)\n\n"
         "## Steps\n\n| Step | Status | Notes |\n|---|---|---|\n\n"
         "## Shots\n\n| # | Line (VO) | Shot | Secs | Status |\n|---|---|---|---|---|\n\n"
-        "## Credits spent\n\n## Decisions and feedback\n",
+        "## Spent on Sume\n\n| Step | What | $ |\n|---|---|---|\n\n## Decisions and feedback\n",
         encoding="utf-8",
     )
     print(folder)

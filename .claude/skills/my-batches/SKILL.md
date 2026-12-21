@@ -46,4 +46,4 @@ plan is the next stop: show it with what it will cost on Sume and wait for the e
 ## Later in the day
 
 `/my-batches` again shows the list; picking a batch that already has a job folder reuses that folder (start_job.py
-finds it), so work in progress is never lost. To pick up where a job stopped, read its `job.md` first.
+finds it), so work in progress is never lost. `/resume` picks a job up where it stopped. `/submit` hands it in.

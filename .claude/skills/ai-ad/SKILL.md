@@ -158,6 +158,9 @@ Run `sell-check` on the finished ad, then the `finish` skill: loudness, frame ch
 never-list, the strategists' 12 editor rules, then the hand-over message with what's done, what's
 flagged, and dollars spent on Sume.
 
+Then the editor polishes the XML in Premiere, exports, and uploads to Frame.io as usual. When they're done, the
+`submit` skill (`/submit`) hands the batch in: links on the hooks, the note, on to review.
+
 ## Warm-traffic (sale) ads
 Short version of the same flow: hook = the offer, 15–70 s, the real bottle on screen early and at the CTA,
 urgency (ends at midnight, sells out), a 2-line story from the protagonist, guarantee, "tap below".

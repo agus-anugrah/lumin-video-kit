@@ -26,6 +26,7 @@ makes graphics, and Premiere Pro takes the edit if you edit there.
 6. Open this folder in Claude Code, type `/mcp`, and sign in to **lumin** (your app login, press Allow) and
    **sume** (leave "Create and spend credits" on).
 7. Say: **"Run the doctor and tell me what's missing."** Then type `/my-batches` to start.
+   `/resume` picks a job back up; `/submit` hands a finished batch in for review.
 
 ## Using it
 
