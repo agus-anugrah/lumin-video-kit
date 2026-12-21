@@ -70,11 +70,11 @@ Hiding, or Stressing", Shop now.
 - Abusiveman never says "60% off"; the song and drama winners do. Keep the brief's offer in the close.
 
 ## Production
-- Preset: `presets/3d-animated.md`. Character sheet + Soul ID for every recurring character; the lead's
+- Preset: `presets/3d-animated.md`. Character sheet (a reference in every shot) for every recurring character; the lead's
   hair situation must read clearly at thumbnail size (patchy crown, thin edges, a headband).
 - Movie feel, not a slideshow: "time stops" freeze on the exposure, a music accent on every reveal (the
   insult, the price, the bottle, the flip), scored like a film rather than a flat bed.
-- Voices with character and accent (the strategists ask for it). ElevenLabs voices per character.
+- Voices with character and accent (the strategists ask for it). One Sume voice per character.
 - Every scene is a recognisable place: resort pool, hotel bathroom, dermatologist, park bench, office,
   restaurant, church.
 - Men's version (darnell): only when the brief is a men's ad; mechanism is DHT, the brief's ingredients

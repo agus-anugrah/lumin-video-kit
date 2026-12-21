@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A song-led AI ad (Song / 3D formats, the AI Commerce route) -> timeline.json, a Premiere sequence (XML), captions as SRT,
+"""A song-led AI ad (Song / 3D formats) -> timeline.json, a Premiere sequence (XML), captions as SRT,
 and a clean review video. Captions are NOT burned in: the editor adds them in Premiere (SRT -> caption track) in the
 team's normal style. Burn them only when someone asks (--burn).
 

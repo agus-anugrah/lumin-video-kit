@@ -118,7 +118,7 @@ Root Revive is the product in almost all ads. The others are in the store; check
 - **Characters we've locked:** Dr. Michelle Davis (reference sheet above)
 
 ## Production
-- **Tools / keys available:** Kie (Seedance 2.5, Wan 3.0, nano-banana-pro pictures, Suno V6 songs) on Agus's machine; editors use the lumin-video-kit with the Higgsfield CLI (Kling 4.0, Seedance 2.5, Nano Banana), ElevenLabs and ffmpeg.
+- **Tools / keys available:** editors use the lumin-video-kit in Claude Code; every generation (pictures, clips, VO, music, songs) is on Sume's team workspace "Lumin", plus ffmpeg and Premiere.
 - **Default length:** by format (`formats/`): sale 15–70 s, song 2–4 min, movie drama 1.5–6 min, Pixar and story VSLs 4–7 min. Long is fine; boring is not.
 - **Default aspect ratio:** 9:16
-- **ElevenLabs voice ID:** unknown
+- **Voice:** none locked yet; pick per ad on Sume (see the `voice-music` skill)

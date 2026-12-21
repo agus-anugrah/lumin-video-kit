@@ -3,10 +3,11 @@
 Claude makes and edits Lumin ads with you. Give it a script and it builds the whole AI ad: voiceover,
 characters, storyboard, clips, captions, music and a first cut. Or give it real UGC footage and it
 cuts it, captions it and puts it on your timeline. You approve the important steps (voice, characters,
-storyboard, spending credits); Claude does the rest and checks its own work.
+storyboard, spending money on generations); Claude does the rest and checks its own work.
 
-It runs in Claude Code on your computer and uses Lumin's accounts: Higgsfield for images and video,
-ElevenLabs for voice, sound and music, HyperFrames for graphics, and Premiere Pro if you edit there.
+It runs in Claude Code on your computer: your batches come from the Lumin app (the `lumin` connector), every
+picture, clip, voice and music track is made on Sume (the `sume` connector, Lumin's team workspace), HyperFrames
+makes graphics, and Premiere Pro takes the edit if you edit there.
 
 ## Setup (once, 20–40 minutes, mostly waiting)
 
@@ -16,14 +17,15 @@ ElevenLabs for voice, sound and music, HyperFrames for graphics, and Premiere Pr
    - **Mac**: `bash scripts/setup-mac.sh`
    - **Windows** (PowerShell): `powershell -ExecutionPolicy Bypass -File scripts\setup-windows.ps1`
 
-   It installs ffmpeg, Node, the transcription tools, the Higgsfield CLI (and signs you in), the
-   Premiere bridge if you have Premiere, and the official Higgsfield, ElevenLabs and HyperFrames skills.
-4. In claude.ai → Settings → Connectors, connect **ElevenLabs** and **Figma** with the Lumin accounts.
+   It installs ffmpeg, Node, the transcription tools, the Premiere bridge if you have Premiere, and the
+   HyperFrames skills.
+4. Ask Agus to switch on your **Claude connector** in the Lumin app and to invite you to Sume's **Lumin**
+   workspace as a Creator (accept the email).
 5. **Premiere editors**: restart Premiere, open a project, then Window → Extensions →
    **MCP Bridge (CEP)** → Start Bridge.
-6. Connect your Lumin app account (once, in your own terminal, same login as the app):
-   `python3 scripts/lumin_batch.py login`
-7. Open this folder in Claude Code and say: **"Run the doctor and tell me what's missing."**
+6. Open this folder in Claude Code, type `/mcp`, and sign in to **lumin** (your app login, press Allow) and
+   **sume** (leave "Create and spend credits" on).
+7. Say: **"Run the doctor and tell me what's missing."** Then type `/my-batches` to start.
 
 ## Using it
 
@@ -59,7 +61,7 @@ Claude always tells you the credit cost and waits for "go" before generating.
 | `graphics/templates/` | Approved graphics to reuse |
 | `rules.md` | Team rules, one line each (Salam approves) |
 | `jobs/` | Your jobs: shot lists, stills, clips, audio, renders, notes (stays on your computer) |
-| `.mcp.json` | Connects Claude to Premiere |
+| `.mcp.json` | Connects Claude to the Lumin app, Sume and Premiere |
 
 The kit updates itself from the team copy each time you open it, so new rules and presets reach
 everyone.
@@ -68,10 +70,8 @@ everyone.
 
 | Tool | For |
 |---|---|
-| Higgsfield (CLI + skills) | Stills and clips: Nano Banana, Seedream, Soul ID, Kling 4.0, Seedance 2.5, Veo |
-| Figma Weave (connector) | Backup generator with Kling 4.0, Nano Banana, Veo |
-| ElevenLabs (connector + skills) | Voiceover, transcription, voice match, sound effects, music |
-| Suno | Music when you want Suno's sound (you make it on suno.com, Claude checks it) |
+| Lumin app (`lumin` connector) | Your batches, their brief and script, competitors' top ads |
+| Sume (`sume` connector) | Every generation: stills (GPT Image, Nano Banana Pro), clips (Kling, Seedance, VEED Fabric), voiceover, music, songs. Price shown before each one |
 | WhisperX | Word-level transcripts for cuts and captions |
 | Demucs | Checks music has no vocals |
 | HyperFrames | Motion graphics and overlays |

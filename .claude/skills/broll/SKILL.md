@@ -18,8 +18,8 @@ Get, or pick a sensible default and say it in one line:
 
 Read `playbook/what-sells.md` ("Why the six bad ads failed") once per session. B-roll must show **her**
 story beat, not just the word: on "I tried everything" show her bathroom shelf of oils, not a random
-jar. If the ad has a protagonist, every shot of a woman is her (her Soul ID / reference frame), the
-same age and look as the brief.
+jar. If the ad has a protagonist, every shot of a woman is her (her sheet or reference frame in every still's
+references), the same age and look as the brief.
 
 Trust beats come from real footage first (B-roll library, creator clips): a real scalp, a real woman's
 tears, a real bottle in a hand. Generate only when nothing real fits, and say so in `job.md`.
@@ -36,17 +36,17 @@ Before generating anything, look for a clip we already have: earlier jobs' `clip
 Lumin app's B-roll library (`python3 scripts/lumin_batch.py broll <words>`, e.g. `broll scalp edges`,
 then `broll-get <id> --out <job>/source`). Reuse first, generate only what's missing.
 
-Show the table, the image model and video model you will use, how many outputs (default 3 stills
-per shot, 1 video per picked still), and the credit balance. **Wait for "go".**
+Everything is made on Sume: load the `sume` skill. Show the table, the image and video model, how many outputs
+(default 3 stills per shot, 1 clip per picked still), the price of the stills and of the clips in dollars, and the
+balance. **Wait for "go".**
 
-Pick models by checking what the CLI offers today (`higgsfield model list`, `higgsfield model get <id>
---json`). Defaults: a realistic photo model (Nano Banana Pro, Seedream or Soul) for UGC stills, Kling 4.0
-for B-roll clips, Seedance 2.5 for anything with lip sync. If the editor has no Higgsfield sign-in,
-use the Figma connector's Weave models (`weave_find_model` / `weave_run_model`) and confirm each quoted
-cost. Write down the model ids you used in `job.md` so the next job can reuse what worked.
+Defaults (from the `sume` skill): `openai/gpt-image-2.6` for stills, `google/nano-banana-pro` when the shot has
+the protagonist or the bottle (her sheet / `references/product/` as references), `kling-3` for silent B-roll clips,
+`seedance-2.6` when the shot needs its own sound or a spoken line. Write the model ids you used in `job.md` so the
+next job can reuse what worked.
 
-Same woman in more than 3 shots: train a Soul ID once from her approved still/sheet
-(`higgsfield soul-id`) and generate her stills with it.
+Same woman in more than 3 shots: upload her approved still or sheet to Sume once and put it in every still's
+`input_references`, always with the same model.
 
 ## 3. Stills
 
@@ -55,7 +55,8 @@ the shot's action. Attach references: character frame if any, product photos fro
 `references/product/` if the bottle is in shot, and 1–2 style frames from
 `references/style/loved/` that match the scene.
 
-Generate, save into `jobs/<...>/stills/<shot#>_<n>.jpg`, then run the **quality check** below on
+Generate on Sume (`payload.n` for the takes), download into `jobs/<...>/stills/<shot#>_<n>.png`, then run the
+**quality check** below on
 each one. Regenerate a failed still at most twice with a fixed prompt; if it still fails, keep the
 best and flag it.
 
@@ -65,13 +66,14 @@ best and flag it.
 
 For each picked still, write a short motion prompt: one movement, handheld, natural speed, no
 camera tricks, no talking unless asked. Duration = the shot's seconds, within the model's limit.
-Generate, save to `jobs/<...>/clips/<shot#>.mp4`, pull frames
+The picked still is the clip's first frame (`frame_images`). Price the clips, wait for the yes, generate on Sume,
+download to `jobs/<...>/clips/<shot#>.mp4`, pull frames
 (`bash scripts/frames.sh <clip> <job>/review/<shot#> --fps 4`) and run the quality check on the frames, plus: no morphing, no extra fingers appearing mid-clip, hair doesn't change texture,
 bottle label stays readable.
 
 ## 5. Hand over
 
-Update `job.md` (status per shot, model ids, prompts used, credits spent, any flags). Tell the
+Update `job.md` (status per shot, model ids, prompts used, dollars spent on Sume, any flags). Tell the
 editor where the clips are. If Salam later approves or rejects a clip, note it in `job.md`, and if
 the reason is a new rule, add one line to `rules.md`.
 

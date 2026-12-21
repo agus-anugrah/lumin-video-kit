@@ -40,6 +40,6 @@ A different contract: the ad pretends to be a clip from a TV drama, so it looks 
 - **Edit:** fast cuts on dialogue, a hard cut or freeze on each reveal, dramatic music stings.
 - **Places:** traffic stop at the driver's window, bank teller window, motel door, crash scene at night,
   hospital waiting room, reunion banquet hall, elevator, church.
-- **People:** every character has a sheet and a Soul ID. The lead's hair must read on a phone screen
+- **People:** every character has a sheet, used as a reference in every shot of them. The lead's hair must read on a phone screen
   (thin edges under a headband, a see-through crown, or full natural hair in shape A).
 - Here the "Never" list above doesn't apply to light or a cinematic feel; it still applies to acting.

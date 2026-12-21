@@ -10,12 +10,6 @@ check() { if command -v "$1" >/dev/null 2>&1; then good "$1"; else bad "$1" "$2"
 check claude     "install Claude Code (or use the Claude desktop app, Code tab)"
 check node       "run the setup script"
 check ffmpeg     "run the setup script"
-check higgsfield "npm install -g @higgsfield/cli"
-
-if command -v higgsfield >/dev/null 2>&1; then
-  if higgsfield account status >/dev/null 2>&1; then good "higgsfield signed in"
-  else bad "higgsfield sign-in" "higgsfield auth login"; fi
-fi
 
 PY=.venv/bin/python; [ -x "$PY" ] || PY=.venv/Scripts/python.exe
 if [ -x "$PY" ]; then
@@ -30,11 +24,8 @@ if command -v premiere-pro-mcp >/dev/null 2>&1; then good "premiere-pro-mcp (sta
 else info "no Premiere bridge (fine for CapCut editors)"; fi
 
 found() { ls -d "$HOME/.claude/skills/$1" ".claude/skills/$1" "$HOME/.agents/skills/$1" ".agents/skills/$1" >/dev/null 2>&1; }
-found higgsfield-generate && good "Higgsfield skills" || bad "Higgsfield skills" "npx skills add higgsfield-ai/skills"
-found text-to-speech      && good "ElevenLabs skills" || info "ElevenLabs skills not found (npx skills add elevenlabs/skills)"
 found hyperframes         && good "HyperFrames skills" || info "HyperFrames skills not found (npx hyperframes skills update)"
-[ -f "$HOME/.lumin-kit/session.json" ] && good "Lumin app login (your batches)" || bad "Lumin app login" "python3 scripts/lumin_batch.py login  (in your own terminal)"
-[ -f "$HOME/.elevenlabs/.env" ] && good "ElevenLabs key" || info "no ElevenLabs key yet (only needed for SFX, music, voice changer)"
+info "connectors: in Claude Code type /mcp; lumin and sume must show connected (sign in to each once)"
 
 n=$(find references/product -type f ! -name '.*' 2>/dev/null | wc -l | tr -d ' ')
 info "$n product photo(s) in references/product (product shots need them)"

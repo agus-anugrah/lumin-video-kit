@@ -20,11 +20,6 @@ if (-not (Test-Path .venv)) { uv venv --python 3.11 .venv }
 uv pip install --python .venv\Scripts\python.exe whisperx faster-whisper demucs
 # Editors with an NVIDIA card: ask Agus to switch torch to the CUDA build for much faster transcripts.
 
-Step "Higgsfield CLI"
-if (-not (Has higgsfield)) { npm install -g @higgsfield/cli; Refresh-Path }
-higgsfield account status *> $null
-if ($LASTEXITCODE -ne 0) { higgsfield auth login }
-
 Step "Premiere Pro bridge (only if Premiere is installed)"
 $premiere = Get-ChildItem "C:\Program Files\Adobe" -Directory -Filter "Adobe Premiere Pro*" -ErrorAction SilentlyContinue
 if ($premiere) {
@@ -33,14 +28,8 @@ if ($premiere) {
   premiere-pro-mcp --doctor
 } else { Write-Host "Premiere not found, skipped. (CapCut editors don't need it.)" }
 
-Step "Official skills: Higgsfield, ElevenLabs, HyperFrames"
-npx -y skills add higgsfield-ai/skills
-npx -y skills add elevenlabs/skills
+Step "HyperFrames skills"
 npx -y hyperframes skills update
-
-Step "ElevenLabs key (for sound effects, music and voice changer skills)"
-$envFile = Join-Path $env:USERPROFILE ".elevenlabs\.env"
-if (-not (Test-Path $envFile)) { npx -y @elevenlabs/cli@latest onboard connect --env-path $envFile }
 
 Step "Check"
 if (Has bash) { bash scripts/doctor.sh } else { Write-Host "Open Git Bash in this folder and run: bash scripts/doctor.sh" }

@@ -84,9 +84,9 @@ pregnant-aunt Hook 2 (screaming at the motel door before it opens) took most of 
   twist. The "never cinematic" rules in `presets/never.md` don't apply to this format.
 - **It must read as a scene, never as a testimonial.** Multiple characters talking to each other, no one
   speaking to camera as a real customer, no "real results" text, no customer names on screen.
-- Every character gets a sheet and a Soul ID; same face in every shot. The hair arc belongs to the
+- Every character gets a sheet, used as a reference in every shot of them; same face in every shot. The hair arc belongs to the
   character in the story (strategist's OK), never presented as a real before/after.
-- Dialogue-heavy: one ElevenLabs voice per character, natural overlaps, accents when the script asks
+- Dialogue-heavy: one voice per character (Sume), natural overlaps, accents when the script asks
   (heavy Jamaican Patois with subtitles in Emko's elevator scene).
 - Video: Seedance 2.5 for dialogue shots (lip-sync from each line's audio), Kling 4.0 for action and
   reaction shots. Plan per line who is on screen.

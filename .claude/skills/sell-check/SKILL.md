@@ -37,7 +37,7 @@ delivery until it's fixed or the strategist says to go anyway.
 7. **Real where it counts** (Story VSL and Sale): the hook problem shot, hiding, scalp close-ups,
    testimonials and any before/after are real footage (or marked REAL NEEDED). AI is used for animation,
    mechanism, product (from real photos), places and filler. If a photoreal AI woman speaks as "I", it's
-   one Soul ID, one face. **3D Pixar, Song, Movie drama:** fully AI is fine, but it must read as a cartoon
+   one sheet, one face. **3D Pixar, Song, Movie drama:** fully AI is fine, but it must read as a cartoon
    or a movie scene (characters talking to each other), never as a real customer talking to camera, and
    every character keeps one face.
 8. **Visual per story beat**, not per word. Each beat has a clear picture of the moment (her pew at the

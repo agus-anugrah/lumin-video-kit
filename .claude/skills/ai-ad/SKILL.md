@@ -19,9 +19,9 @@ brief + script ─► 0 research ─► 1 plan ─► STOP ─► 2 voiceover �
    ─► STOP ─► 5 clips ─► 6 sound + captions ─► 7 assemble ─► 8 review
 ```
 
-**Using AI Commerce or Kie?** Load the `ai-commerce` skill too: it says what changes at each step (library
-references at the plan, Kie at sheets, storyboard, clips and songs). The steps and stops below stay the same, and
-AI Commerce's own one-shot flip is never used.
+**Everything is generated on Sume.** Load the `sume` skill before the first paid step: models, prices, the
+batch's Sume project, uploading our files as references, and downloading results into the job folder. Nothing is
+made before the editor has seen its price in dollars and said yes.
 
 Start from the batch in the Lumin app when there is one: **`/my-batches`** (skill `my-batches`). It creates
 the job folder with `brief.md` (angle, awareness, funnel, audience, format, hooks, files, the strategist's notes)
@@ -65,7 +65,8 @@ Read the brief and script. Write into `job.md`:
   about her hair, who watched). If all of the script's hooks are soft, propose one blunt rewrite.
 - **From the research**: which competitor winners this ad borrows a pattern from, and the research's
   hooks or fixes worth adding (as suggestions when the strategist's script exists).
-- **Credit estimate** for the whole run (`higgsfield generate cost ...` per model, or Weave quotes).
+- **Cost estimate** for the whole run in dollars, from Sume's `estimate_*_cost` per step (sheets, storyboard
+  stills, clips, VO, music), plus the current balance.
 
 Run `sell-check` on the script. If there's no script yet, draft one on the format's beat map with 3 hook
 options (one of them the blunt confrontation) for the strategist to approve; never generate from an
@@ -75,30 +76,31 @@ unapproved script.
 
 ## 2. Voiceover
 
-Load the `voice-music` skill. Pick 3 voice candidates that match the speaker (age, accent, warmth) and
-render the first line with each (1 generation each). **Stop:** editor picks. Then render the full VO
+Load the `voice-music` skill. Pick 3 voice candidates on Sume that match the speaker (age, accent, warmth) and
+render the first line with each (price first). **Stop:** editor picks. Then render the full VO
 (max 2 takes), transcribe it for word timings (`scripts/transcribe.py` on the VO file), and fill the
 seconds column of the scene table from the real timings.
 
-If the script has a talking head, the VO file is also the lip-sync audio for Seedance.
+If the script has a talking head, the VO file is also the lip-sync audio (Seedance or VEED Fabric on Sume).
 
 By format:
 - **3D Pixar / Movie drama**: dialogue, so one voice per character (pick 3 candidates for each main
   character the same way) plus the narrator if there is one. Render line by line into `vo/<scene>_<line>`
   so each Seedance dialogue shot gets its own audio.
-- **Song**: the song is the voice. Follow "Songs" in the `voice-music` skill: the editor makes it on
-  suno.com from the lyrics you prepare, you transcribe it for timings. No separate VO.
+- **Song**: the song is the voice. Follow "Songs" in the `voice-music` skill: made on Sume from the lyrics you
+  prepare, then transcribed for timings. No separate VO.
 
 ## 3. Sheets (who and what stays the same)
 
 For each cast member: one **character sheet** (front, three-quarter, profile, full body, hair close-up
-showing her actual hair situation) in the preset's look, on a plain background, no text. **The protagonist always gets a Soul ID**
-(`higgsfield soul-id ...`) trained from her approved sheet, and every still of her uses it. Supporting
-people who appear more than twice get one too. Keep her age, skin tone, face and hair situation
-identical across the whole ad; only the story moment changes.
+showing her actual hair situation) in the preset's look, on a plain background, no text, made with
+`google/nano-banana-pro`. **The protagonist's approved sheet is uploaded to Sume once and goes into
+`input_references` of every still of her** (same model for all of them). Supporting people who appear more than
+twice get a sheet too. Keep her age, skin tone, face and hair situation identical across the whole ad; only the
+story moment changes.
 
-Product: the bottle comes from `references/product/` (real photos), never generated from words. Use
-`higgsfield product-photoshoot` when a clean product still in a new setting is needed.
+Product: the bottle comes from `references/product/` (real photos, uploaded to Sume as references), never generated
+from words. A clean product still in a new setting = `google/nano-banana-pro` with those photos as references.
 
 Sets: one establishing still per recurring place (her bathroom, her bedroom, the salon, the church),
 so every shot in that place matches.
@@ -118,15 +120,17 @@ Check every frame for the protagonist's face against her sheet (a different face
 image is pretty), age and look against the brief, and the playbook's "why the bad ads failed" list.
 Fix failing frames yourself (max 2 retries each), flag what still fails.
 
-**Stop:** "Storyboard ready." Show the summary table (scene, secs, shot, QA result, retries) and ask
-for the video model, resolution and the go. Default: Kling 4.0 for B-roll, Seedance 2.5 for talking
-heads (VO as audio reference), 720p, the ad's ratio.
+**Stop:** "Storyboard ready." Show the summary table (scene, secs, shot, QA result, retries) and the clip
+price per scene and in total, and ask for the go. Default on Sume: `kling-3` (silent) for B-roll,
+`seedance-2.6` for dialogue scenes and anything that needs its own sound, `veed-fabric-2.0` for a talking head
+on a finished VO line; 720p, the ad's ratio.
 
 ## 5. Clips
 
 Per scene: image-to-video from the approved still, motion prompt = one natural action, handheld,
 duration = the scene's seconds rounded up within the model's limits (generate a little longer than
-needed, trim in the edit). Talking heads: Seedance 2.5 with the VO segment as audio. Save to
+needed, trim in the edit). Talking heads and dialogue: the scene's VO line, uploaded to Sume, as the audio
+reference. Send the scenes as one `generate_video_batch` (up to 12 at a time) and download each to
 `clips/<scene#>.mp4`, pull frames (`bash scripts/frames.sh <clip> <dir> --fps 4`) and check them:
 no morphing, hair texture and skin stay the same, hands correct, bottle label stays the real one,
 no fake proof. Retry failures once with a fixed prompt; flag the rest.
@@ -135,8 +139,8 @@ no fake proof. Retry failures once with a fixed prompt; flag the rest.
 
 - Captions: `captions` skill, from the VO words.
 - Music: `voice-music` skill (instrumental only; vocal check must pass). Music goes in last.
-- SFX: a few, subtle (whoosh on hard cuts, soft ding on the product reveal). Keep the clip's own
-  ambient sound when it's good.
+- SFX: keep the clip's own ambient sound when it's good. Sume has no SFX model, so other effects (whoosh,
+  ding) are the editor's in Premiere.
 
 ## 7. Assemble
 
@@ -152,7 +156,7 @@ Cut on the VO: a scene starts on its first word, never before. Then:
 
 Run `sell-check` on the finished ad, then the `finish` skill: loudness, frame check, safe zones,
 never-list, the strategists' 12 editor rules, then the hand-over message with what's done, what's
-flagged, and credits spent.
+flagged, and dollars spent on Sume.
 
 ## Warm-traffic (sale) ads
 Short version of the same flow: hook = the offer, 15–70 s, the real bottle on screen early and at the CTA,

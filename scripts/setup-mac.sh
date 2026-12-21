@@ -17,10 +17,6 @@ step "Python tools for transcription and the vocals check (about 3 GB, takes a w
 [ -d .venv ] || uv venv --python 3.11 .venv
 uv pip install --python .venv/bin/python whisperx faster-whisper demucs
 
-step "Higgsfield CLI"
-command -v higgsfield >/dev/null || npm install -g @higgsfield/cli
-higgsfield account status >/dev/null 2>&1 || higgsfield auth login
-
 step "Premiere Pro bridge (only if Premiere is installed)"
 if ls /Applications | grep -qi "premiere"; then
   command -v premiere-pro-mcp >/dev/null || npm install -g adobe-premiere-pro-mcp
@@ -30,16 +26,8 @@ else
   echo "Premiere not found, skipped. (CapCut editors don't need it.)"
 fi
 
-step "Official skills: Higgsfield, ElevenLabs, HyperFrames"
-npx -y skills add higgsfield-ai/skills
-npx -y skills add elevenlabs/skills
+step "HyperFrames skills"
 npx -y hyperframes skills update
-
-step "ElevenLabs key (for sound effects, music and voice changer skills)"
-if [ ! -f "$HOME/.elevenlabs/.env" ]; then
-  npx -y @elevenlabs/cli@latest onboard connect --env-path "$HOME/.elevenlabs/.env" || \
-    echo "Skipped. Run it later, or ask Agus for the steps."
-fi
 
 step "Check"
 bash scripts/doctor.sh

@@ -62,11 +62,10 @@ If the batch is "winning script X, now as a song", flag it in the plan and `sell
 
 ## Production
 - **Lyrics**: the script, cut into verses. Keep every product fact word for word.
-- **Song (Suno, made by the editor on suno.com; Suno asks for a captcha):** soul / R&B ballad, a warm
-  Black female lead vocal. Use only `[Verse]` tags so Suno doesn't add a chorus that repeats lines. No
+- **Song (made on Sume, `generate_audio` with lyrics):** soul / R&B ballad, a warm
+  Black female lead vocal. Use only `[Verse]` tags so the model doesn't add a chorus that repeats lines. No
   rap parts. Vocals from the first second: no long intro (Daniel's note: start where it gets going). The
-  strategist may give a Suno reference link: match it. ElevenLabs music can also sing lyrics if the editor
-  prefers it; ask first.
+  strategist may give a reference song link: describe its feel in the style line and match it.
 - The song **is** the voice: `vocals_check.py` doesn't apply. Transcribe the final song for word timings
   (`scripts/transcribe.py`) and cut each animated shot on its line.
 - **Captions are the lyrics**, every word, in the default box style. Most people watch muted.

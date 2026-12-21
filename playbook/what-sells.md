@@ -212,7 +212,7 @@ So the script wasn't the problem. The pictures broke the trust the words were bu
 - **AI where AI is strong**: animated drama VSLs (clearly fiction, highest hold in the account),
   mechanism animations (follicles, inflammation), product shots built from the real bottle photos,
   ingredient shots, places and props, and filler B-roll for non-trust beats.
-- **If a photoreal AI person speaks as "I"**, she is one woman locked with a Soul ID, the same face in
+- **If a photoreal AI person speaks as "I"**, she is one woman kept from one approved sheet, the same face in
   every shot; a different face = reject. Real B-roll of other women under the narrator is fine.
 - **Age and look match the hook and the brief**: 40–60 by default, real, not glam.
 - **The visual follows the story, not the word.** Plan visuals per beat of the structure above (hiding,
