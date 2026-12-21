@@ -49,6 +49,9 @@ ad. Our steps and stops (`ai-ad`, `broll`) decide what gets made. Never call `ex
 | Music bed | `generate_audio`, `payload.prompt` + `instrumental: true` + `duration_seconds` | ≈ $0.08 a minute |
 | A song (Song format) | `generate_audio`, `payload.prompt` (style) + `payload.lyrics` + `vocal_gender: "female"`, `language: "en"` | ≈ $0.08 a take |
 
+GPT Image at `medium` comes back 720×1280 for 9:16: right for a clip's first frame, but use `quality: "high"`
+for a still that stays on screen in the final edit.
+
 Ratios: 9:16 for VS, 4:5 for VM and VL (a still in `frame_images` sets the clip's shape). Always 720p unless the
 editor names another size. Model ids change: if one is refused, `models_explore` (`action: "get"`) shows what it
 takes, and `recommend` the current choices. Write the model ids that worked into `job.md`.
@@ -63,7 +66,9 @@ candidates for the editor to pick (3 × ≈ $0.02).
 1. Send the create call (`generate_image` with `payload.n` for takes of one prompt; `generate_image_batch` /
    `generate_video_batch` / `generate_audio_batch` for 2–12 different requests in one go).
 2. `jobs_wait` with the job ids and `include_results: true`; while `timed_out` is true, call it again with the
-   pending ids. Pictures take under a minute, clips 1–5 minutes.
+   pending ids (each call holds 55 s). Pictures take about 20 s, a 5 s Kling clip about 2–3 minutes (3 waits).
+   `generate_image` answers with `response.data.request_id`, `generate_video` with `response.id`: both are the
+   job id.
 3. Download every result into the job folder with `curl -L -o`: stills → `stills/<shot>_<n>.png`, clips →
    `clips/<shot>.mp4`, voice → `vo/`, music and songs → `audio/`. Premiere and the scripts work from these local
    files; the Sume link goes in `job.md` beside each one.
@@ -72,6 +77,9 @@ candidates for the editor to pick (3 × ≈ $0.02).
 
 Sound effects: Sume has no SFX model. Prefer the clip's own sound; otherwise skip them or ask the editor to drop
 them in Premiere. Don't generate clips just for their sound.
+
+Sume's result links are public to anyone who has them: keep them in `job.md` and the chat, never post them
+anywhere else.
 
 ## Never
 
