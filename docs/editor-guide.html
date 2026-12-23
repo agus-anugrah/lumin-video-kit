@@ -38,7 +38,7 @@ pre{font:400 8pt/1.55 Menlo,monospace;background:#f6f0eb;border-radius:2mm;paddi
 .btn{display:inline-block;background:#e2725b;color:#211c19;font-weight:600;font-size:10pt;padding:2.4mm 5mm;border-radius:2mm;margin:1mm 0 2.5mm}
 .cover .btn{font-size:11.5pt;padding:3mm 6.5mm;margin-top:7mm}
 </style></head><body>
-<div class="cover"><div class="k">Lumin creative team</div><h1>Lumin video&nbsp;kit</h1><p>The editor guide: how to go from an assigned batch to a finished ad in review, without leaving Claude Code.</p><a class="btn" href="https://lumin-app-tau.vercel.app/kit-3w42dmerqv">Download the kit</a><div class="m">23 December 2026 · For Lumin editors only, please don’t share it outside the team</div></div>
+<div class="cover"><div class="k">Lumin creative team</div><h1>Lumin video&nbsp;kit</h1><p>The editor guide: how to go from an assigned batch to a finished ad in review, without leaving Claude Code.</p><a class="btn" href="https://lumin-app-tau.vercel.app/kit/crzrm49933a7">Download the kit</a><div class="m">23 December 2026 · For Lumin editors only, please don’t share it outside the team</div></div>
 
 <section id="start"><h1>What this kit does</h1>
 <p class="lead">You pick a batch. Claude reads the brief, researches, plans, generates and builds a first cut. You make the choices and finish the edit in Premiere or CapCut.</p>
@@ -49,8 +49,8 @@ pre{font:400 8pt/1.55 Menlo,monospace;background:#f6f0eb;border-radius:2mm;paddi
 <tr><td><code>/submit</code></td><td>Hands the finished batch in for review. The strategist gets a Slack message.</td></tr></table>
 <p>For everything else, talk normally: “make shot 3 darker”, “give me another voice”, “why did you pick this hook?”</p>
 <h2>Get the kit</h2>
-<a class="btn" href="https://lumin-app-tau.vercel.app/kit-3w42dmerqv">Download the kit</a>
-<p>Or open <a href="https://lumin-app-tau.vercel.app/kit-3w42dmerqv">lumin-app-tau.vercel.app/kit-3w42dmerqv</a> and sign in with your Lumin app login. That page always has the newest version. Unzip it and keep the folder somewhere permanent, such as Documents: all your jobs will live inside it.</p>
+<a class="btn" href="https://lumin-app-tau.vercel.app/kit/crzrm49933a7">Download the kit</a>
+<p>Or open <a href="https://lumin-app-tau.vercel.app/kit/crzrm49933a7">lumin-app-tau.vercel.app/kit/crzrm49933a7</a> and sign in with your Lumin app login. That page always has the newest version. Unzip it and keep the folder somewhere permanent, such as Documents: all your jobs will live inside it.</p>
 <h2>In this guide</h2>
 <ol class="toc"><li><a href="#flow">The whole flow on one page</a></li><li><a href="#setup">Set up your computer</a></li><li><a href="#connect">Connect Lumin, Sume and Premiere</a></li><li><a href="#first">Your first batch, step by step</a></li><li><a href="#money">What things cost</a></li><li><a href="#rev">Revisions, and picking up later</a></li><li><a href="#single">Single jobs without a batch</a></li><li><a href="#rules">Rules every ad must pass</a></li><li><a href="#files">Where your files are</a></li><li><a href="#help">When something doesn’t work</a></li></ol>
 </section>
@@ -82,11 +82,11 @@ pre{font:400 8pt/1.55 Menlo,monospace;background:#f6f0eb;border-radius:2mm;paddi
 <li><b>About 5 GB of free space.</b> The transcription tools alone are about 3 GB.</li></ul>
 <h2>On a Mac</h2>
 <ol><li>Install Homebrew from <a href="https://brew.sh">brew.sh</a> if you don’t have it. The setup stops without it.</li>
-<li><a href="https://lumin-app-tau.vercel.app/kit-3w42dmerqv">Download the kit</a>, unzip it and move the <code>lumin-video-kit</code> folder to Documents.</li>
+<li><a href="https://lumin-app-tau.vercel.app/kit/crzrm49933a7">Download the kit</a>, unzip it and move the <code>lumin-video-kit</code> folder to Documents.</li>
 <li>Open Terminal, type <code>cd</code> and a space, drag the folder into the window and press Enter.</li>
 <li>Run the setup:<span class="cmd">bash scripts/setup-mac.sh</span></li></ol>
 <h2>On Windows</h2>
-<ol><li><a href="https://lumin-app-tau.vercel.app/kit-3w42dmerqv">Download the kit</a>, right-click the zip, choose Extract All, and move the <code>lumin-video-kit</code> folder to Documents.</li>
+<ol><li><a href="https://lumin-app-tau.vercel.app/kit/crzrm49933a7">Download the kit</a>, right-click the zip, choose Extract All, and move the <code>lumin-video-kit</code> folder to Documents.</li>
 <li>Open the folder, click the address bar, type <code>powershell</code> and press Enter.</li>
 <li>Run the setup:<span class="cmd">powershell -ExecutionPolicy Bypass -File scripts\setup-windows.ps1</span></li></ol>
 <p>The setup installs ffmpeg, Node, the transcription tools, the graphics tools and, if you have Premiere, the Premiere bridge. You can run it again safely: it skips what’s already there.</p>
@@ -181,7 +181,7 @@ Which one are we working on?</pre><p><span class="you">You:</span> answer with a
 <tr><td><code>review/</code></td><td>The storyboard and the final check</td></tr></table>
 <p>These files are only on your computer. Back up the <code>jobs</code> folder the way you back up other projects.</p>
 <h2>Getting a newer version of the kit</h2>
-<p>A kit from a zip doesn’t update itself, even though Claude may say “updated from the team copy” when it starts. The date of the newest version is on <a href="https://lumin-app-tau.vercel.app/kit-3w42dmerqv">the download page</a>. To switch:</p>
+<p>A kit from a zip doesn’t update itself, even though Claude may say “updated from the team copy” when it starts. The date of the newest version is on <a href="https://lumin-app-tau.vercel.app/kit/crzrm49933a7">the download page</a>. To switch:</p>
 <ol><li>Rename your old folder to <code>lumin-video-kit-old</code>, then unzip the new one in its place.</li><li>Move your <code>jobs</code> folder from the old kit into the new one.</li><li>Run the setup again in the new folder, and sign in again if <code>/mcp</code> asks.</li></ol>
 </section>
 
