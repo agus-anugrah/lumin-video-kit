@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Lumin video kit: editor guide</title>
+<meta name="author" content="Lumin"><style>
+@page{size:A4;margin:20mm 18mm 20mm;@bottom-left{content:"Lumin video kit · Editor guide";font:400 7.5pt Poppins;color:#8a7f77}@bottom-right{content:counter(page);font:500 8pt Poppins;color:#8a7f77}}
+@page cover{margin:0;background:#211c19;@bottom-left{content:none}@bottom-right{content:none}}
+*{box-sizing:border-box}
+body{font:400 9.5pt/1.55 Poppins;color:#241f1c;margin:0}
+a{color:#b4482f;text-decoration:none}
+h1{font:600 21pt/1.2 Poppins;margin:0 0 3mm;letter-spacing:-.01em;string-set:t content()}
+h2{font:600 12pt/1.35 Poppins;margin:7mm 0 2mm;break-after:avoid}
+p{margin:0 0 2.6mm}.lead{font-size:11pt;color:#665b54;margin-bottom:6mm;max-width:150mm}
+section{break-before:page}section.flow{break-before:auto;margin-top:12mm}
+ul,ol{margin:0 0 3mm;padding-left:5.5mm}li{margin-bottom:1.3mm}
+code,.cmd{font-family:Menlo,monospace}code{font-size:8.3pt;background:#f6f0eb;padding:.3mm 1.1mm;border-radius:1mm}
+.cmd{display:block;font-size:8.6pt;line-height:1.5;background:#211c19;color:#fbf5f0;padding:3mm 4mm;border-radius:2mm;margin:1.5mm 0 3.5mm;break-inside:avoid}
+.say{border:.3mm solid #e2725b;background:#fdf3f0;border-radius:2mm;padding:2.6mm 4mm;margin:1.5mm 0 3.5mm;break-inside:avoid}
+.note{background:#f6f0eb;border-radius:2mm;padding:3.2mm 4mm;margin:4mm 0;break-inside:avoid}.note p:last-child{margin:0}
+b,strong{font-weight:600}
+table{border-collapse:collapse;width:100%;margin:2mm 0 4mm;font-size:8.8pt;line-height:1.45}
+th{text-align:left;font-weight:600;color:#665b54;border-bottom:.35mm solid #cbbfb5;padding:1.6mm 3mm 1.6mm 0;font-size:8.4pt}
+td{vertical-align:top;border-bottom:.2mm solid #e6ddd5;padding:2mm 3mm 2mm 0}tr{break-inside:avoid}
+td.n{white-space:nowrap}td.num,th.num{text-align:right;white-space:nowrap;padding-right:0}
+.step{break-inside:avoid;padding:3.6mm 0 1.4mm;border-top:.2mm solid #e6ddd5}
+.step h3{font:600 11pt/1.35 Poppins;margin:0 0 1.2mm}.step h3 span{color:#d1593f;display:inline-block;width:8mm}
+.step .b{margin-left:8mm}.step p{margin-bottom:1.6mm}
+.you{color:#a83f28;font-weight:600}
+.fl{border-collapse:separate;border-spacing:0 1.5mm;font-size:8.4pt;margin:0}.fl td{border:0;padding:0}
+.fl .c{border:.25mm solid #d9cfc6;border-radius:2mm;padding:1.7mm 3mm;background:#fff}.fl .s{border-color:#e2725b;background:#fdf3f0}
+.fl th{border:0;padding:0 0 1mm;text-align:center;font-size:9.5pt;color:#241f1c}.fl .a{width:7mm;text-align:center;vertical-align:middle;color:#9b8f85;font-size:11pt}
+.fl .c b{font-size:9.2pt}.fl .c i{font-style:normal;color:#665b54;display:block}.fl .r{float:right;color:#a83f28;font-weight:600}
+.key{font-size:8.6pt;margin-top:3mm}.sw{display:inline-block;width:3.4mm;height:3.4mm;border-radius:.8mm;border:.25mm solid #d9cfc6;vertical-align:-.5mm;margin-right:1.5mm}.sw.s{border-color:#e2725b;background:#fdf3f0}
+.toc{list-style:none;padding:0;margin:0}.toc li{border-bottom:.2mm solid #e6ddd5;padding:2mm 0;margin:0}
+.toc a{color:#241f1c;font-weight:500}.toc a::after{content:target-counter(attr(href),page);float:right;color:#665b54;font-weight:400}
+.cover{page:cover;height:297mm;width:211mm;padding:30mm 22mm 24mm;color:#fbf5f0;position:relative}
+.cover .k{color:#f0957f;font-weight:500;font-size:11pt}.cover h1{font-size:44pt;line-height:1.06;margin:78mm 0 7mm;letter-spacing:-.02em}
+.cover p{font-size:13.5pt;line-height:1.5;color:#d8ccc3;max-width:135mm}.cover .m{position:absolute;bottom:24mm;font-size:9.5pt;color:#a5978d}
+.chk{list-style:none;padding:0}.chk li{padding-left:7mm;position:relative;margin-bottom:2mm}.chk li::before{content:"";position:absolute;left:0;top:.9mm;width:3.4mm;height:3.4mm;border:.35mm solid #d1593f;border-radius:.8mm}
+pre{font:400 8pt/1.55 Menlo,monospace;background:#f6f0eb;border-radius:2mm;padding:3.5mm 4mm;margin:2mm 0 4mm;white-space:pre-wrap;break-inside:avoid}
+.btn{display:inline-block;background:#e2725b;color:#211c19;font-weight:600;font-size:10pt;padding:2.4mm 5mm;border-radius:2mm;margin:1mm 0 2.5mm}
+.cover .btn{font-size:11.5pt;padding:3mm 6.5mm;margin-top:7mm}
+</style></head><body>
+<div class="cover"><div class="k">Lumin creative team</div><h1>Lumin video&nbsp;kit</h1><p>The editor guide: how to go from an assigned batch to a finished ad in review, without leaving Claude Code.</p><a class="btn" href="https://lumin-app-tau.vercel.app/video-kit">Download the kit</a><div class="m">23 December 2026 · For Lumin editors only, please don’t share it outside the team</div></div>
+
+<section id="start"><h1>What this kit does</h1>
+<p class="lead">You pick a batch. Claude reads the brief, researches, plans, generates and builds a first cut. You make the choices and finish the edit in Premiere or CapCut.</p>
+<h2>Three commands to remember</h2>
+<table><tr><th style="width:36mm">Type this</th><th>What happens</th></tr>
+<tr><td><code>/my-batches</code></td><td>Shows the batches assigned to you. Pick one and Claude starts on it.</td></tr>
+<tr><td><code>/resume</code></td><td>Picks a job up again where it stopped, today or next week.</td></tr>
+<tr><td><code>/submit</code></td><td>Hands the finished batch in for review. The strategist gets a Slack message.</td></tr></table>
+<p>For everything else, talk normally: “make shot 3 darker”, “give me another voice”, “why did you pick this hook?”</p>
+<h2>Get the kit</h2>
+<a class="btn" href="https://lumin-app-tau.vercel.app/video-kit">Download the kit</a>
+<p>Or open <a href="https://lumin-app-tau.vercel.app/video-kit">lumin-app-tau.vercel.app/video-kit</a> and sign in with your Lumin app login. That page always has the newest version. Unzip it and keep the folder somewhere permanent, such as Documents: all your jobs will live inside it.</p>
+<h2>In this guide</h2>
+<ol class="toc"><li><a href="#flow">The whole flow on one page</a></li><li><a href="#setup">Set up your computer</a></li><li><a href="#connect">Connect Lumin, Sume and Premiere</a></li><li><a href="#first">Your first batch, step by step</a></li><li><a href="#money">What things cost</a></li><li><a href="#rev">Revisions, and picking up later</a></li><li><a href="#single">Single jobs without a batch</a></li><li><a href="#rules">Rules every ad must pass</a></li><li><a href="#files">Where your files are</a></li><li><a href="#help">When something doesn’t work</a></li></ol>
+</section>
+
+<section id="flow"><h1>The whole flow on one page</h1>
+<table class="fl"><tr><th style="width:43mm">Lumin app</th><th class="a"></th><th>You and Claude Code</th><th class="a"></th><th style="width:35mm">Sume</th></tr>
+<tr><td class="c"><b>Your batches</b><i>Brief, script, notes</i></td><td class="a">→</td><td class="c s"><span class="r">You pick</span><b>1. Pick a batch</b><i>/my-batches shows only yours</i></td><td></td><td></td></tr>
+<tr><td class="c"><b>Competitors’ top ads</b><i>Updated daily</i></td><td class="a">→</td><td class="c"><b>2. Research</b><i>What’s working right now</i></td><td></td><td></td></tr>
+<tr><td></td><td></td><td class="c s"><span class="r">You OK it</span><b>3. Plan</b><i>Scene list, script check, total price</i></td><td class="a">←</td><td class="c"><b>Price check</b><i>Free</i></td></tr>
+<tr><td></td><td></td><td class="c s"><span class="r">You pick</span><b>4. Voiceover</b><i>Three voices read the first line</i></td><td class="a">←</td><td class="c"><b>Voice</b><i>Paid</i></td></tr>
+<tr><td></td><td></td><td class="c s"><span class="r">You OK them</span><b>5. Characters and product</b><i>One face per person, the real bottle</i></td><td class="a">←</td><td class="c"><b>Images</b><i>Paid</i></td></tr>
+<tr><td></td><td></td><td class="c s"><span class="r">You OK it</span><b>6. Storyboard</b><i>One still per scene</i></td><td class="a">←</td><td class="c"><b>Images</b><i>Paid</i></td></tr>
+<tr><td></td><td></td><td class="c"><b>7. Clips, music, captions</b><i>Claude checks every clip</i></td><td class="a">←</td><td class="c"><b>Clips, music</b><i>Paid</i></td></tr>
+<tr><td></td><td></td><td class="c"><b>8. First cut</b><i>Review video and a Premiere file</i></td><td></td><td></td></tr>
+<tr><td></td><td></td><td class="c s"><span class="r">You edit</span><b>9. Finish the edit</b><i>Premiere or CapCut, then upload to Frame.io</i></td><td></td><td></td></tr>
+<tr><td class="c"><b>Batch moves to review</b><i>Slack message to strategist</i></td><td class="a">←</td><td class="c s"><span class="r">You confirm</span><b>10. Hand in</b><i>/submit adds links, a note and the cost</i></td><td></td><td></td></tr></table>
+<p class="key"><span class="sw s"></span>Claude stops and waits for you &nbsp;&nbsp;&nbsp;&nbsp; <span class="sw"></span>Claude carries on by itself</p>
+<div class="note"><p><b>Nothing paid happens by surprise.</b> Before anything is made on Sume, Claude shows the price in dollars and waits for your “go”. One “go” covers only the step you were shown.</p></div>
+<p>If the strategist asks for changes, the batch comes back in <code>/my-batches</code>. See <a href="#rev">Revisions</a>.</p>
+</section>
+
+<section id="setup"><h1>Set up your computer</h1>
+<p class="lead">Once per computer. It takes 20 to 40 minutes, mostly waiting for downloads.</p>
+<h2>Before you start</h2>
+<ul class="chk"><li><b>A paid Claude account</b> with Claude Code. Use the Claude desktop app (Code tab) or the terminal version. Get it at <a href="https://claude.com/download">claude.com/download</a>.</li>
+<li><b>Your Lumin app login</b>, with the Claude connector switched on. Ask Agus.</li>
+<li><b>An invitation to Sume’s Lumin workspace.</b> Ask Agus, then accept the email. You don’t need a card: generations use the team’s balance.</li>
+<li><b>Premiere Pro or CapCut</b>, as you use now.</li>
+<li><b>About 5 GB of free space.</b> The transcription tools alone are about 3 GB.</li></ul>
+<h2>On a Mac</h2>
+<ol><li>Install Homebrew from <a href="https://brew.sh">brew.sh</a> if you don’t have it. The setup stops without it.</li>
+<li><a href="https://lumin-app-tau.vercel.app/video-kit">Download the kit</a>, unzip it and move the <code>lumin-video-kit</code> folder to Documents.</li>
+<li>Open Terminal, type <code>cd</code> and a space, drag the folder into the window and press Enter.</li>
+<li>Run the setup:<span class="cmd">bash scripts/setup-mac.sh</span></li></ol>
+<h2>On Windows</h2>
+<ol><li><a href="https://lumin-app-tau.vercel.app/video-kit">Download the kit</a>, right-click the zip, choose Extract All, and move the <code>lumin-video-kit</code> folder to Documents.</li>
+<li>Open the folder, click the address bar, type <code>powershell</code> and press Enter.</li>
+<li>Run the setup:<span class="cmd">powershell -ExecutionPolicy Bypass -File scripts\setup-windows.ps1</span></li></ol>
+<p>The setup installs ffmpeg, Node, the transcription tools, the graphics tools and, if you have Premiere, the Premiere bridge. You can run it again safely: it skips what’s already there.</p>
+</section>
+
+<section id="connect"><h1>Connect Lumin, Sume and Premiere</h1>
+<p class="lead">Also once. After this, Claude can see your batches, generate, and put edits in Premiere.</p>
+<div class="step"><h3><span>1</span>Open the kit folder in Claude Code</h3><div class="b"><p>Desktop app: Code tab, then choose the <code>lumin-video-kit</code> folder. Terminal: go to the folder and type <code>claude</code>. Always open this folder, not the one above it, or the commands won’t show up.</p><p>If Claude asks whether you trust the folder and want to use its connectors, say yes.</p></div></div>
+<div class="step"><h3><span>2</span>Sign in to the two connectors</h3><div class="b"><p>Type <code>/mcp</code> and sign in to each one:</p><ul><li><b>lumin</b>: your Lumin app login, then click Allow.</li><li><b>sume</b>: your Sume login. Choose the <b>Lumin</b> workspace and leave “Create and spend credits” on.</li></ul><p>If <code>/mcp</code> opens nothing in the desktop app, do this step once in the terminal version.</p></div></div>
+<div class="step"><h3><span>3</span>Premiere only: start the bridge</h3><div class="b"><p>Restart Premiere and open a project. Then Window → Extensions → <b>MCP Bridge (CEP)</b> → Start Bridge. Start it again each time you open Premiere. CapCut editors skip this.</p></div></div>
+<div class="step"><h3><span>4</span>Check that everything is ready</h3><div class="b"><p>Say to Claude:</p><div class="say">Run the doctor and tell me what’s missing.</div><p>It ends with “Ready.” when all is well. Otherwise Claude tells you what to fix.</p></div></div>
+<div class="step"><h3><span>5</span>Try it</h3><div class="b"><p>Type <code>/my-batches</code>. If you see your batches, you’re done.</p></div></div>
+</section>
+
+<section id="first"><h1>Your first batch, step by step</h1>
+<p class="lead">Your part is marked in red. Everything else Claude does by itself.</p>
+<div class="step"><h3><span>1</span>Pick a batch</h3><div class="b"><p>Type <code>/my-batches</code>. You’ll see a list like this (made-up example):</p>
+<pre>1. L40012 Church wig moment · Personal VSL · In progress · launch 28 Dec · PRIORITY
+2. L40027 Sister on video call · AI Pixar VSL · Pending · launch 4 Jan
+Which one are we working on?</pre><p><span class="you">You:</span> answer with a number, a code or part of the name. Claude makes a job folder with the brief, the script and the strategist’s notes. If the script’s Google Doc isn’t shared, it asks you to paste the script.</p></div></div>
+<div class="step"><h3><span>2</span>Research</h3><div class="b"><p>Claude reads the competitors’ top ads, looks at their frames, and gives you five lines: the top patterns, three hook ideas, and which ad to watch. The strategist’s script always wins; research only gives suggestions.</p></div></div>
+<div class="step"><h3><span>3</span>Plan</h3><div class="b"><p>You get a scene list (each script line, what we see, how many seconds), the characters, a check of the script against what sells, and the full price.</p><p><span class="you">You:</span> read it properly. Changes are free here and cost money later. Then say “go”.</p><p>Look for lines marked <b>REAL UGC NEEDED</b>. Those need real footage from you or the strategist. Claude won’t generate them.</p></div></div>
+<div class="step"><h3><span>4</span>Voiceover</h3><div class="b"><p>Three voices read the first line. <span class="you">You:</span> pick one, or ask for others. Claude records the full script and times every word. In a song ad, this step makes the song.</p></div></div>
+<div class="step"><h3><span>5</span>Characters and product</h3><div class="b"><p>Each person gets one sheet: front, side, full body, hair close-up. <span class="you">You:</span> check age, skin tone, hair and mood, then approve. This face is used in the whole ad, so fix it now, not later.</p></div></div>
+<div class="step"><h3><span>6</span>Storyboard</h3><div class="b"><p>One still per scene, in order, on a page you can also show to the strategist. <span class="you">You:</span> ask for redos by scene number (“redo 4, she should look tired”). Then OK the price of the clips. This is the biggest cost of the ad.</p></div></div>
+<div class="step"><h3><span>7</span>Clips, music and captions</h3><div class="b"><p>Each approved still becomes a clip. Claude checks the frames for melted hair, wrong hands or a changed face, and redoes a failed clip once. Then it adds the captions and an instrumental track. Sume can’t make sound effects, so whooshes and dings are yours to add.</p></div></div>
+<div class="step"><h3><span>8</span>First cut</h3><div class="b"><p>You get:</p><ul><li>a <b>review video</b> with captions burned in, to watch right away</li><li>for Premiere, an <b>XML timeline</b> with voice, music, clips and graphics on separate tracks. Claude can import it into a new sequence; it never touches the one you have open</li><li>for CapCut, the clips and a <b>captions.srt</b> file to import</li></ul></div></div>
+<div class="step"><h3><span>9</span>Finish the edit</h3><div class="b"><p><span class="you">You:</span> this is where your eye matters: pacing, transitions, sound effects, colour. In Premiere, also apply the Lumin caption style to the caption track. Export with the ad code as the file name (<code>VS-312-A.mp4</code>) and upload to Frame.io as usual.</p></div></div>
+<div class="step"><h3><span>10</span>Hand in</h3><div class="b"><p>Type <code>/submit</code>. <span class="you">You:</span> paste one Frame.io link per hook. Google Drive links work too. Claude writes a note for the strategist: what was made, what to look at, any problems, and what it cost. Read it, change what you like, and say yes.</p><p>The links and the note go on the batch, it moves to <b>Needs review</b>, and the strategist gets a Slack message.</p></div></div>
+</section>
+
+<section id="money"><h1>What things cost</h1>
+<p class="lead">Everything is made on Sume and paid from the team’s balance. These are the prices in December 2026. Claude always shows the current one first.</p>
+<table><tr><th>What</th><th>Used for</th><th class="num">About</th></tr>
+<tr><td>Still</td><td>Storyboard and B-roll pictures</td><td class="num">$0.03</td></tr>
+<tr><td>Still with a fixed face or the bottle</td><td>Character sheets, the main character, product shots</td><td class="num">$0.13</td></tr>
+<tr><td>Clip without sound, 5 seconds</td><td>B-roll</td><td class="num">$0.42</td></tr>
+<tr><td>Clip with sound or speech, 5 seconds</td><td>Dialogue in Pixar and movie-drama ads</td><td class="num">$1.27</td></tr>
+<tr><td>Voiceover, one line</td><td>Narration</td><td class="num">$0.02</td></tr>
+<tr><td>Music, one minute</td><td>Background track</td><td class="num">$0.08</td></tr>
+<tr><td>Song, one take</td><td>Song ads</td><td class="num">$0.08</td></tr></table>
+<p>So ten silent clips cost about $4.20, and ten clips with speech about $12.70. Clips decide the price of an ad; stills and audio are cheap.</p>
+<h2>How to keep it low</h2>
+<ul><li>Fix things in the plan and the storyboard. A new still costs cents; a new clip costs more than ten times as much.</li><li>Ask Claude to look for a real clip first. It can search the Lumin B-roll library (you may have to sign in once) and your earlier jobs.</li><li>Give all your notes on a set at once, by number, instead of one at a time.</li></ul>
+<h2>Free, always</h2><p>Your batches, research, plans, price checks, captions, rough cuts, graphics, the first cut and the final checks cost nothing on Sume. They do use your own Claude plan.</p>
+</section>
+
+<section id="rev"><h1>Revisions, and picking up later</h1>
+<h2>The strategist asked for changes</h2>
+<ol><li>Type <code>/my-batches</code>. The batch is back in the list as <b>Feedback given</b>.</li><li>Pick it. Claude opens the same job folder and shows you the newest note.</li><li>Work through the note together. New clips or stills are priced first, as always.</li><li>Export, upload, and <code>/submit</code> again. The batch moves to <b>Done with revisions</b>.</li></ol>
+<h2>You stopped halfway</h2>
+<p>Close Claude whenever you want. Every step is saved in the job folder. Next time, type <code>/resume</code> and pick the job. Claude tells you what’s done, what’s waiting, what you’ve spent, and whether the strategist wrote something new. It asks again before spending, even if you said “go” last time.</p>
+
+<h1 id="single" style="margin-top:14mm">Single jobs without a batch</h1>
+<p class="lead">You don’t need a whole ad. Ask for just the piece you need.</p>
+<table><tr><th style="width:33mm">You need</th><th>Say something like</th></tr>
+<tr><td><b>B-roll</b></td><td>“I need B-roll for these three lines: (paste)”</td></tr>
+<tr><td><b>Rough cut</b></td><td>“Rough cut this UGC, keep the emotion: (file path)”. Removes pauses, ums and retakes. Your original file is never changed.</td></tr>
+<tr><td><b>Captions</b></td><td>“Captions for this video, white with the spoken word in yellow.”</td></tr>
+<tr><td><b>Graphics</b></td><td>“Red arrow on her edges at 0:04, green check on the bottle at 0:21.”</td></tr>
+<tr><td><b>Voice or music</b></td><td>“Pick three warm voices for this script.” “Soft piano, 40 seconds.”</td></tr>
+<tr><td><b>Research</b></td><td>“What are competitors running about menopause right now?”</td></tr>
+<tr><td><b>Script check</b></td><td>“Will this script sell? (paste)”</td></tr>
+<tr><td><b>Final check</b></td><td>“Is this export ready? (file path)”. Checks loudness, frames, captions and claims.</td></tr></table>
+<p>To get a file’s path, drag the file into the Claude Code window.</p>
+</section>
+
+<section id="rules"><h1>Rules every ad must pass</h1>
+<h2>What Claude will refuse to generate</h2>
+<ul><li><b>Fake proof.</b> No before-and-after, regrowth or results that look real. Proof comes only from real customers.</li><li><b>A made-up bottle.</b> Product shots use Lumin’s real bottle photos.</li><li><b>A fake doctor</b>, or an AI person presented as a real customer.</li><li><b>Offer details that aren’t in the brief.</b> Price, discount and guarantee are never guessed.</li></ul>
+<p>In 3D Pixar, song and movie-drama ads, a character’s own hair may end up fuller, because it’s clearly a story. The strategist has to OK it.</p>
+<h2>The strategists’ 12 checks</h2>
+<p>Claude checks these before you hand in. Check them again on your final export.</p>
+<ul class="chk"><li>The hook is visually strong.</li><li>Captions have no spelling, grammar or punctuation mistakes.</li><li>What we see matches every caption and voice line.</li><li>The voice keeps the same tone, pace and volume.</li><li>All text and key visuals are inside the safe zones.</li><li>Everything is sharp: no blurry copied videos.</li><li>Everything is our own: no copying.</li><li>The product is clearly visible and not covered by text.</li><li>The sound is balanced, and music never covers the voice.</li><li>The call to action, offer and end frame match the brief exactly.</li><li>Every scene stays long enough to read.</li><li>Every key claim and benefit in the brief is there, and correct.</li></ul>
+<h2>Export settings</h2>
+<table><tr><th>Type</th><th>Size</th><th>Shape</th></tr><tr><td>VS, short</td><td>1080 × 1920</td><td>9:16</td></tr><tr><td>VM, medium, and VL, long</td><td>1080 × 1350</td><td>4:5</td></tr></table>
+<p>H.264, 30 fps, AAC sound, about −14 LUFS loud with peaks at −1 dB or lower.</p>
+</section>
+
+<section id="files"><h1>Where your files are</h1>
+<p class="lead">Each ad has its own folder in <code>lumin-video-kit/jobs/</code>, named with the date and the batch.</p>
+<table><tr><th style="width:36mm">Folder or file</th><th>What’s in it</th></tr>
+<tr><td><code>job.md</code></td><td>The job’s diary: plan, status, decisions and what was spent. <code>/resume</code> reads this.</td></tr>
+<tr><td><code>brief.md</code>, <code>script.txt</code></td><td>The brief, notes and script from the Lumin app</td></tr>
+<tr><td><code>research/</code></td><td>Competitor ads and what we learned from them</td></tr>
+<tr><td><code>vo/</code>, <code>audio/</code></td><td>Voiceover, music and songs</td></tr>
+<tr><td><code>sheets/</code>, <code>stills/</code></td><td>Character sheets and storyboard pictures</td></tr>
+<tr><td><code>clips/</code></td><td>The generated clips</td></tr>
+<tr><td><code>captions/</code></td><td>Captions as .srt, for Premiere and CapCut</td></tr>
+<tr><td><code>timeline/</code></td><td>The .xml file for Premiere (File → Import)</td></tr>
+<tr><td><code>renders/</code></td><td>The review video</td></tr>
+<tr><td><code>review/</code></td><td>The storyboard and the final check</td></tr></table>
+<p>These files are only on your computer. Back up the <code>jobs</code> folder the way you back up other projects.</p>
+<h2>Getting a newer version of the kit</h2>
+<p>A kit from a zip doesn’t update itself, even though Claude may say “updated from the team copy” when it starts. The date of the newest version is on <a href="https://lumin-app-tau.vercel.app/video-kit">the download page</a>. To switch:</p>
+<ol><li>Rename your old folder to <code>lumin-video-kit-old</code>, then unzip the new one in its place.</li><li>Move your <code>jobs</code> folder from the old kit into the new one.</li><li>Run the setup again in the new folder, and sign in again if <code>/mcp</code> asks.</li></ol>
+</section>
+
+<section id="help"><h1>When something doesn’t work</h1>
+<table><tr><th style="width:56mm">You see</th><th>Do this</th></tr>
+<tr><td><b><code>/my-batches</code> doesn’t exist</b></td><td>You opened the wrong folder. Open <code>lumin-video-kit</code> itself.</td></tr>
+<tr><td><b>Lumin isn’t connected or gives no access</b></td><td>Type <code>/mcp</code> and sign in to lumin again. Still no: ask Agus to check that your Claude connector is on.</td></tr>
+<tr><td><b>The download page says you need access</b></td><td>Your Claude connector isn’t switched on yet. Ask Agus.</td></tr>
+<tr><td><b>No batches in the list</b></td><td>Only open batches assigned to you show up. Ask your strategist whether you’re set as the editor.</td></tr>
+<tr><td><b>The script can’t be read</b></td><td>The Google Doc isn’t shared by link. Paste the script, or ask the strategist to share it.</td></tr>
+<tr><td><b>Sume says there’s no balance</b></td><td>Check that you’re in the <b>Lumin</b> workspace, not your own. If you are, tell Agus the balance is empty.</td></tr>
+<tr><td><b>Generating seems stuck</b></td><td>A picture takes about 20 seconds, a 5-second clip 2 to 3 minutes. If the connection drops, ask Claude to check whether the job is already running before it sends it again, so we don’t pay twice.</td></tr>
+<tr><td><b>Premiere isn’t connected</b></td><td>Open Premiere, open a project, then Window → Extensions → MCP Bridge (CEP) → Start Bridge. You can always import the .xml by hand.</td></tr>
+<tr><td><b>Mac setup stops at Homebrew</b></td><td>Install it from <a href="https://brew.sh">brew.sh</a>, then run the setup again.</td></tr>
+<tr><td><b>Windows says winget is missing</b></td><td>Install “App Installer” from the Microsoft Store, then run the setup again.</td></tr>
+<tr><td><b>The doctor says claude is missing</b></td><td>Fine if you use the desktop app. Ignore it.</td></tr>
+<tr><td><b>A result looks wrong</b></td><td>Say what’s wrong and which one: “scene 6, her hair changed”. Claude fixes that one and leaves the rest.</td></tr></table>
+<h2>Still stuck?</h2>
+<p>Paste the error to Claude first and ask what it means. If that doesn’t solve it, send Agus a screenshot, your batch code and what you were doing.</p>
+<div class="note"><p><b>Have an idea for a rule?</b> Tell Claude to add it to <code>rules.md</code> as proposed, and send it to Agus, because a rule in your own copy stays on your computer. Salam approves new rules.</p></div>
+</section></body></html>
