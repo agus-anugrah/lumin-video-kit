@@ -1,3 +1,3 @@
-# Sources that editors do not need in the zip from the Lumin app (/video-kit).
+# Sources that editors do not need in the zip from the Lumin app.
 docs/ export-ignore
 .gitattributes export-ignore

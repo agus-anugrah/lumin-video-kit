@@ -12,7 +12,7 @@ makes graphics, and Premiere Pro takes the edit if you edit there.
 ## Setup (once, 20–40 minutes, mostly waiting)
 
 1. Install **Claude Code** (or the Claude desktop app and use its Code tab) and sign in.
-2. Get this folder: download it from https://lumin-app-tau.vercel.app/video-kit (sign in with your Lumin app
+2. Get this folder: download it from https://lumin-app-tau.vercel.app/kit-3w42dmerqv (sign in with your Lumin app
    login), unzip it, and open a terminal in it. `START HERE - Editor guide.pdf` explains everything.
 3. Run the installer:
    - **Mac**: `bash scripts/setup-mac.sh`
