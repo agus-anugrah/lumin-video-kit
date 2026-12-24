@@ -5,8 +5,11 @@ description: Motion graphics and overlays for Lumin ads with HyperFrames (HTML t
 
 # Graphics
 
+First time on this computer: if `/hyperframes` isn't there, run `bash scripts/start.sh graphics` (`--check` shows it).
+If the skill still isn't listed afterwards, read its SKILL.md from `.claude/skills/hyperframes/`.
+
 HyperFrames renders HTML/CSS/GSAP animations to video. Its own skills (`/hyperframes`,
-`/hyperframes-cli`, `/hyperframes-registry`) hold the format and the CLI; load `/hyperframes` first
+`/hyperframes-cli`) hold the format and the CLI; load `/hyperframes` first
 and follow its render contract. This skill adds Lumin's rules.
 
 ## Rules
@@ -15,7 +18,7 @@ and follow its render contract. This skill adds Lumin's rules.
 2. **Overlays are separate layers.** Render with a transparent background (MOV with alpha, or WebM
    with alpha for CapCut) and place them on V2+ over the footage. Never bake a graphic into a
    generated clip or the main video.
-3. **Start from the registry.** Search `/hyperframes-registry` for a block (arrow, highlight circle,
+3. **Start from the registry.** Run `npx hyperframes catalog` for a block (arrow, highlight circle,
    checklist, lower third, end card) before building one by hand.
 4. **Size**: 1080x1920 for 9:16, 1080x1350 for 4:5. Keep inside the safe zone (`presets/captions.md`).
 5. **No claims in graphics** beyond what the script says. Offer details (price, guarantee days, bundle)

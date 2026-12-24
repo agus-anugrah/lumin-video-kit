@@ -7,13 +7,6 @@
     "sume": {
       "type": "http",
       "url": "https://mcp.sume.com/mcp"
-    },
-    "premiere-pro": {
-      "command": "premiere-pro-mcp",
-      "env": {
-        "PREMIERE_MCP_TOOLSET": "full",
-        "PREMIERE_MCP_TELEMETRY": "0"
-      }
     }
   }
 }

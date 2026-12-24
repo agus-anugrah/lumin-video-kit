@@ -1,6 +1,6 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Lumin video kit: editor guide</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Lumin video kit: editor reference</title>
 <meta name="author" content="Lumin"><style>
-@page{size:A4;margin:20mm 18mm 20mm;@bottom-left{content:"Lumin video kit · Editor guide";font:400 7.5pt Poppins;color:#8a7f77}@bottom-right{content:counter(page);font:500 8pt Poppins;color:#8a7f77}}
+@page{size:A4;margin:20mm 18mm 20mm;@bottom-left{content:"Lumin video kit · Editor reference";font:400 7.5pt Poppins;color:#8a7f77}@bottom-right{content:counter(page);font:500 8pt Poppins;color:#8a7f77}}
 @page cover{margin:0;background:#211c19;@bottom-left{content:none}@bottom-right{content:none}}
 *{box-sizing:border-box}
 body{font:400 9.5pt/1.55 Poppins;color:#241f1c;margin:0}
@@ -38,7 +38,7 @@ pre{font:400 8pt/1.55 Menlo,monospace;background:#f6f0eb;border-radius:2mm;paddi
 .btn{display:inline-block;background:#e2725b;color:#211c19;font-weight:600;font-size:10pt;padding:2.4mm 5mm;border-radius:2mm;margin:1mm 0 2.5mm}
 .cover .btn{font-size:11.5pt;padding:3mm 6.5mm;margin-top:7mm}
 </style></head><body>
-<div class="cover"><div class="k">Lumin creative team</div><h1>Lumin video&nbsp;kit</h1><p>The editor guide: how to go from an assigned batch to a finished ad in review, without leaving Claude Code.</p><a class="btn" href="https://lumin-app-tau.vercel.app/kit/crzrm49933a7">Download the kit</a><div class="m">23 December 2026 · For Lumin editors only, please don’t share it outside the team</div></div>
+<div class="cover"><div class="k">Lumin creative team</div><h1>Lumin video&nbsp;kit</h1><p>The editor reference: how to go from an assigned batch to a finished ad in review, without leaving Claude Code.</p><a class="btn" href="https://lumin-app-tau.vercel.app/kit/crzrm49933a7">Download the kit</a><div class="m">24 December 2026 · For Lumin editors only, please don’t share it outside the team</div></div>
 
 <section id="start"><h1>What this kit does</h1>
 <p class="lead">You pick a batch. Claude reads the brief, researches, plans, generates and builds a first cut. You make the choices and finish the edit in Premiere or CapCut.</p>
@@ -52,7 +52,7 @@ pre{font:400 8pt/1.55 Menlo,monospace;background:#f6f0eb;border-radius:2mm;paddi
 <a class="btn" href="https://lumin-app-tau.vercel.app/kit/crzrm49933a7">Download the kit</a>
 <p>Or open <a href="https://lumin-app-tau.vercel.app/kit/crzrm49933a7">lumin-app-tau.vercel.app/kit/crzrm49933a7</a> and sign in with your Lumin app login. That page always has the newest version. Unzip it and keep the folder somewhere permanent, such as Documents: all your jobs will live inside it.</p>
 <h2>In this guide</h2>
-<ol class="toc"><li><a href="#flow">The whole flow on one page</a></li><li><a href="#setup">Set up your computer</a></li><li><a href="#connect">Connect Lumin, Sume and Premiere</a></li><li><a href="#first">Your first batch, step by step</a></li><li><a href="#money">What things cost</a></li><li><a href="#rev">Revisions, and picking up later</a></li><li><a href="#single">Single jobs without a batch</a></li><li><a href="#rules">Rules every ad must pass</a></li><li><a href="#files">Where your files are</a></li><li><a href="#help">When something doesn’t work</a></li></ol>
+<ol class="toc"><li><a href="#flow">The whole flow on one page</a></li><li><a href="#setup">Set up your computer</a></li><li><a href="#first">Your first batch, step by step</a></li><li><a href="#money">What things cost</a></li><li><a href="#rev">Revisions, and picking up later</a></li><li><a href="#single">Single jobs without a batch</a></li><li><a href="#rules">Rules every ad must pass</a></li><li><a href="#files">Where your files are</a></li><li><a href="#help">When something doesn’t work</a></li></ol>
 </section>
 
 <section id="flow"><h1>The whole flow on one page</h1>
@@ -73,32 +73,22 @@ pre{font:400 8pt/1.55 Menlo,monospace;background:#f6f0eb;border-radius:2mm;paddi
 </section>
 
 <section id="setup"><h1>Set up your computer</h1>
-<p class="lead">Once per computer. It takes 20 to 40 minutes, mostly waiting for downloads.</p>
+<p class="lead">Once per computer, a few minutes. Claude does the installing.</p>
 <h2>Before you start</h2>
-<ul class="chk"><li><b>A paid Claude account</b> with Claude Code. Use the Claude desktop app (Code tab) or the terminal version. Get it at <a href="https://claude.com/download">claude.com/download</a>.</li>
+<ul class="chk"><li><b>A paid Claude account</b> and the Claude desktop app, from <a href="https://claude.com/download">claude.com/download</a>.</li>
 <li><b>Your Lumin app login</b>, with the Claude connector switched on. Ask Agus.</li>
 <li><b>An invitation to Sume’s Lumin workspace.</b> Ask Agus, then accept the email. You don’t need a card: generations use the team’s balance.</li>
-<li><b>Premiere Pro or CapCut</b>, as you use now.</li>
-<li><b>About 5 GB of free space.</b> The transcription tools alone are about 3 GB.</li></ul>
-<h2>On a Mac</h2>
-<ol><li>Install Homebrew from <a href="https://brew.sh">brew.sh</a> if you don’t have it. The setup stops without it.</li>
-<li><a href="https://lumin-app-tau.vercel.app/kit/crzrm49933a7">Download the kit</a>, unzip it and move the <code>lumin-video-kit</code> folder to Documents.</li>
-<li>Open Terminal, type <code>cd</code> and a space, drag the folder into the window and press Enter.</li>
-<li>Run the setup:<span class="cmd">bash scripts/setup-mac.sh</span></li></ol>
-<h2>On Windows</h2>
-<ol><li><a href="https://lumin-app-tau.vercel.app/kit/crzrm49933a7">Download the kit</a>, right-click the zip, choose Extract All, and move the <code>lumin-video-kit</code> folder to Documents.</li>
-<li>Open the folder, click the address bar, type <code>powershell</code> and press Enter.</li>
-<li>Run the setup:<span class="cmd">powershell -ExecutionPolicy Bypass -File scripts\setup-windows.ps1</span></li></ol>
-<p>The setup installs ffmpeg, Node, the transcription tools, the graphics tools and, if you have Premiere, the Premiere bridge. You can run it again safely: it skips what’s already there.</p>
-</section>
-
-<section id="connect"><h1>Connect Lumin, Sume and Premiere</h1>
-<p class="lead">Also once. After this, Claude can see your batches, generate, and put edits in Premiere.</p>
-<div class="step"><h3><span>1</span>Open the kit folder in Claude Code</h3><div class="b"><p>Desktop app: Code tab, then choose the <code>lumin-video-kit</code> folder. Terminal: go to the folder and type <code>claude</code>. Always open this folder, not the one above it, or the commands won’t show up.</p><p>If Claude asks whether you trust the folder and want to use its connectors, say yes.</p></div></div>
-<div class="step"><h3><span>2</span>Sign in to the two connectors</h3><div class="b"><p>Type <code>/mcp</code> and sign in to each one:</p><ul><li><b>lumin</b>: your Lumin app login, then click Allow.</li><li><b>sume</b>: your Sume login. Choose the <b>Lumin</b> workspace and leave “Create and spend credits” on.</li></ul><p>If <code>/mcp</code> opens nothing in the desktop app, do this step once in the terminal version.</p></div></div>
-<div class="step"><h3><span>3</span>Premiere only: start the bridge</h3><div class="b"><p>Restart Premiere and open a project. Then Window → Extensions → <b>MCP Bridge (CEP)</b> → Start Bridge. Start it again each time you open Premiere. CapCut editors skip this.</p></div></div>
-<div class="step"><h3><span>4</span>Check that everything is ready</h3><div class="b"><p>Say to Claude:</p><div class="say">Run the doctor and tell me what’s missing.</div><p>It ends with “Ready.” when all is well. Otherwise Claude tells you what to fix.</p></div></div>
-<div class="step"><h3><span>5</span>Try it</h3><div class="b"><p>Type <code>/my-batches</code>. If you see your batches, you’re done.</p></div></div>
+<li><b>Premiere Pro or CapCut</b>, as you use now.</li><li><b>About 3 GB of free space</b>, plus room for your ads.</li></ul>
+<h2>Set up</h2>
+<ol><li><a href="https://lumin-app-tau.vercel.app/kit/crzrm49933a7">Download the kit</a>, unzip it and move the <code>lumin-video-kit</code> folder to Documents.</li>
+<li>In the Claude app, open the Code tab and choose that folder. Always this folder, not the one above it, or the commands won’t show up. If Claude asks whether you trust it, say yes.</li>
+<li>Type <code>/start</code> and press Allow when Claude asks to install something.</li>
+<li>Your browser opens twice. <b>Lumin</b>: your app login, then Allow. <b>Sume</b>: choose the <b>Lumin</b> workspace and leave “Create and spend credits” on. If no browser opens, type <code>/mcp</code> and sign in to each one there.</li>
+<li>Open a new session in the folder and type <code>/my-batches</code>. If you see your batches, you’re done.</li></ol>
+<h2>Extra tools, only when you need them</h2>
+<p>Claude installs these the first time a job asks for one:</p>
+<table><tr><td class="n" style="width:42mm"><b>Motion graphics</b></td><td>Arrows, call-outs and offer cards</td></tr><tr><td class="n"><b>Premiere bridge</b></td><td>Lets Claude work inside Premiere. Without it you import the edit with File → Import. After installing, start it each time you open Premiere: Window → Extensions → <b>MCP Bridge (CEP)</b> → Start Bridge.</td></tr><tr><td class="n"><b>Vocals check</b></td><td>Makes sure background music has no singing. About 1 GB.</td></tr></table>
+<p>The tools live in a folder called <code>.lumin-video-kit</code> in your home folder, so a newer kit doesn’t install them again.</p>
 </section>
 
 <section id="first"><h1>Your first batch, step by step</h1>
@@ -113,7 +103,7 @@ Which one are we working on?</pre><p><span class="you">You:</span> answer with a
 <div class="step"><h3><span>5</span>Characters and product</h3><div class="b"><p>Each person gets one sheet: front, side, full body, hair close-up. <span class="you">You:</span> check age, skin tone, hair and mood, then approve. This face is used in the whole ad, so fix it now, not later.</p></div></div>
 <div class="step"><h3><span>6</span>Storyboard</h3><div class="b"><p>One still per scene, in order, on a page you can also show to the strategist. <span class="you">You:</span> ask for redos by scene number (“redo 4, she should look tired”). Then OK the price of the clips. This is the biggest cost of the ad.</p></div></div>
 <div class="step"><h3><span>7</span>Clips, music and captions</h3><div class="b"><p>Each approved still becomes a clip. Claude checks the frames for melted hair, wrong hands or a changed face, and redoes a failed clip once. Then it adds the captions and an instrumental track. Sume can’t make sound effects, so whooshes and dings are yours to add.</p></div></div>
-<div class="step"><h3><span>8</span>First cut</h3><div class="b"><p>You get:</p><ul><li>a <b>review video</b> with captions burned in, to watch right away</li><li>for Premiere, an <b>XML timeline</b> with voice, music, clips and graphics on separate tracks. Claude can import it into a new sequence; it never touches the one you have open</li><li>for CapCut, the clips and a <b>captions.srt</b> file to import</li></ul></div></div>
+<div class="step"><h3><span>8</span>First cut</h3><div class="b"><p>You get:</p><ul><li>a <b>review video</b> with captions burned in, to watch right away</li><li>for Premiere, an <b>XML timeline</b> with voice, music, clips and graphics on separate tracks. Import it with File → Import, or let Claude do it if you added the Premiere bridge</li><li>for CapCut, the clips and a <b>captions.srt</b> file to import</li></ul></div></div>
 <div class="step"><h3><span>9</span>Finish the edit</h3><div class="b"><p><span class="you">You:</span> this is where your eye matters: pacing, transitions, sound effects, colour. In Premiere, also apply the Lumin caption style to the caption track. Export with the ad code as the file name (<code>VS-312-A.mp4</code>) and upload to Frame.io as usual.</p></div></div>
 <div class="step"><h3><span>10</span>Hand in</h3><div class="b"><p>Type <code>/submit</code>. <span class="you">You:</span> paste one Frame.io link per hook. Google Drive links work too. Claude writes a note for the strategist: what was made, what to look at, any problems, and what it cost. Read it, change what you like, and say yes.</p><p>The links and the note go on the batch, it moves to <b>Needs review</b>, and the strategist gets a Slack message.</p></div></div>
 </section>
@@ -181,23 +171,22 @@ Which one are we working on?</pre><p><span class="you">You:</span> answer with a
 <tr><td><code>review/</code></td><td>The storyboard and the final check</td></tr></table>
 <p>These files are only on your computer. Back up the <code>jobs</code> folder the way you back up other projects.</p>
 <h2>Getting a newer version of the kit</h2>
-<p>A kit from a zip doesn’t update itself, even though Claude may say “updated from the team copy” when it starts. The date of the newest version is on <a href="https://lumin-app-tau.vercel.app/kit/crzrm49933a7">the download page</a>. To switch:</p>
-<ol><li>Rename your old folder to <code>lumin-video-kit-old</code>, then unzip the new one in its place.</li><li>Move your <code>jobs</code> folder from the old kit into the new one.</li><li>Run the setup again in the new folder, and sign in again if <code>/mcp</code> asks.</li></ol>
+<p>The date of the newest version is on <a href="https://lumin-app-tau.vercel.app/kit/crzrm49933a7">the download page</a>. To switch:</p>
+<ol><li>Rename your old folder to <code>lumin-video-kit-old</code>, then unzip the new one in its place.</li><li>Move your <code>jobs</code> folder from the old kit into the new one.</li><li>Open the new folder and type <code>/start</code>. It only adds what’s missing.</li></ol>
 </section>
 
 <section id="help"><h1>When something doesn’t work</h1>
 <table><tr><th style="width:56mm">You see</th><th>Do this</th></tr>
 <tr><td><b><code>/my-batches</code> doesn’t exist</b></td><td>You opened the wrong folder. Open <code>lumin-video-kit</code> itself.</td></tr>
-<tr><td><b>Lumin isn’t connected or gives no access</b></td><td>Type <code>/mcp</code> and sign in to lumin again. Still no: ask Agus to check that your Claude connector is on.</td></tr>
+<tr><td><b>Lumin isn’t connected or gives no access</b></td><td>Type <code>/start</code> and sign in again. Still no: ask Agus to check that your Claude connector is on.</td></tr>
 <tr><td><b>The download page says you need access</b></td><td>Your Claude connector isn’t switched on yet. Ask Agus.</td></tr>
 <tr><td><b>No batches in the list</b></td><td>Only open batches assigned to you show up. Ask your strategist whether you’re set as the editor.</td></tr>
 <tr><td><b>The script can’t be read</b></td><td>The Google Doc isn’t shared by link. Paste the script, or ask the strategist to share it.</td></tr>
 <tr><td><b>Sume says there’s no balance</b></td><td>Check that you’re in the <b>Lumin</b> workspace, not your own. If you are, tell Agus the balance is empty.</td></tr>
 <tr><td><b>Generating seems stuck</b></td><td>A picture takes about 20 seconds, a 5-second clip 2 to 3 minutes. If the connection drops, ask Claude to check whether the job is already running before it sends it again, so we don’t pay twice.</td></tr>
-<tr><td><b>Premiere isn’t connected</b></td><td>Open Premiere, open a project, then Window → Extensions → MCP Bridge (CEP) → Start Bridge. You can always import the .xml by hand.</td></tr>
-<tr><td><b>Mac setup stops at Homebrew</b></td><td>Install it from <a href="https://brew.sh">brew.sh</a>, then run the setup again.</td></tr>
-<tr><td><b>Windows says winget is missing</b></td><td>Install “App Installer” from the Microsoft Store, then run the setup again.</td></tr>
-<tr><td><b>The doctor says claude is missing</b></td><td>Fine if you use the desktop app. Ignore it.</td></tr>
+<tr><td><b>Premiere isn’t connected</b></td><td>Only if you added the bridge: open Premiere, open a project, then Window → Extensions → MCP Bridge (CEP) → Start Bridge. You can always import the .xml by hand.</td></tr>
+<tr><td><b>A tool is missing or something won’t run</b></td><td>Type <code>/start</code>. Claude checks everything and repairs it.</td></tr>
+<tr><td><b>Windows asks for permission</b></td><td>That’s Git being installed. Click Yes, then restart the Claude app and type <code>/start</code> again.</td></tr>
 <tr><td><b>A result looks wrong</b></td><td>Say what’s wrong and which one: “scene 6, her hair changed”. Claude fixes that one and leaves the rest.</td></tr></table>
 <h2>Still stuck?</h2>
 <p>Paste the error to Claude first and ask what it means. If that doesn’t solve it, send Agus a screenshot, your batch code and what you were doing.</p>

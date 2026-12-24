@@ -5,12 +5,16 @@ description: Work inside Adobe Premiere Pro through the Premiere MCP — import 
 
 # Premiere
 
+**No `premiere-pro` tools?** The bridge is optional. The normal way needs nothing: the editor imports the XML and the
+SRT with File > Import. Offer the bridge once if they want Claude to work inside Premiere: `bash scripts/start.sh premiere`,
+then its NEXT line.
+
 Uses the `premiere-pro` MCP server (open-source Adobe_Premiere_Pro_MCP, CEP bridge). The editor must
 have Premiere open with a project, and the **MCP Bridge (CEP)** panel started
 (Window > Extensions > MCP Bridge (CEP) > Start Bridge).
 
 The server shows a few tools by default; use `search_tools` → `get_tool_schema` → `invoke_tool` for
-the rest (or the server is started with the full tool list, see `.mcp.json`).
+the rest (or the server is started with the full tool list).
 
 ## Rules
 1. **Every session starts with `verify_premiere_connection`.** If it fails, tell the editor the exact

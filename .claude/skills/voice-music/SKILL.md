@@ -40,7 +40,8 @@ On Sume: `generate_audio` with `payload.prompt` (mood, tempo, instruments), `ins
 Mood by angle: personal story / transformation → soft piano or warm R&B instrumental, slow build;
 industry expose → low, serious pulse; offer → light, upbeat, not cheesy. Nothing with vocals.
 
-Check every music file: `python3 scripts/vocals_check.py <file>` must PASS (no vocals). If it fails,
+Check every music file: `python3 scripts/vocals_check.py <file>` must PASS (no vocals). Not installed: offer it once
+(`bash scripts/start.sh vocals`, about 1 GB); if they'd rather not, ask them to listen for vocals and note that. If it fails,
 use the `no_vocals.wav` it made, or make another take.
 
 ## Songs (the Song format, `playbook/formats/song.md`)

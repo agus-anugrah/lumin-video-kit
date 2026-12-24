@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Word-level transcript of a video or audio file.
 
-Uses WhisperX (better word timings) and falls back to faster-whisper if WhisperX isn't installed.
+Uses faster-whisper, or WhisperX when that's installed next to it.
 
-Usage: python3 scripts/transcribe.py <media> --out jobs/<job>/transcript [--model large-v3] [--lang en]
+Usage: python3 scripts/transcribe.py <media> --out jobs/<job>/transcript [--model NAME] [--lang en]
 Writes:
   words.json      [{"word": "Every", "start": 1.23, "end": 1.51}, ...]
   transcript.txt  one line per segment: "[m:ss.s - m:ss.s] text"
@@ -13,6 +13,11 @@ import argparse
 import json
 import sys
 from pathlib import Path
+
+# small.en is a third of the size but mishears words (feel > fill), which end up in captions.
+MODEL = "large-v3-turbo"
+# Where scripts/start.sh puts the speech model: beside the kit's Python, so a newer kit folder reuses it.
+MODELS = Path(sys.prefix).parent / "models"
 
 
 def fmt(t: float) -> str:
@@ -43,7 +48,7 @@ def with_whisperx(media, model_name, lang):
 
     device, compute = pick_device()
     audio = whisperx.load_audio(str(media))
-    model = whisperx.load_model(model_name, device, compute_type=compute, language=lang)
+    model = whisperx.load_model(model_name or "large-v3", device, compute_type=compute, language=lang)
     result = model.transcribe(audio, batch_size=8 if device == "cpu" else 16)
     language = result.get("language", lang or "en")
     align_model, meta = whisperx.load_align_model(language_code=language, device=device)
@@ -65,7 +70,8 @@ def with_faster_whisper(media, model_name, lang):
     from faster_whisper import WhisperModel
 
     device, compute = pick_device()
-    model = WhisperModel(model_name, device=device, compute_type=compute)
+    model = WhisperModel(model_name or MODEL, device=device, compute_type=compute,
+                         download_root=str(MODELS))
     segs, _info = model.transcribe(str(media), word_timestamps=True, vad_filter=True, language=lang)
     segments, words = [], []
     for seg in segs:
@@ -79,7 +85,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("media")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--model", default="large-v3")
+    ap.add_argument("--model", default=None)
     ap.add_argument("--lang", default="en")
     args = ap.parse_args()
 
@@ -92,7 +98,6 @@ def main() -> None:
     try:
         segments, words, engine = with_whisperx(media, args.model, args.lang)
     except ImportError:
-        print("WhisperX not installed, using faster-whisper.", file=sys.stderr)
         segments, words, engine = with_faster_whisper(media, args.model, args.lang)
 
     (out / "words.json").write_text(json.dumps({"source": str(media), "engine": engine, "words": words},

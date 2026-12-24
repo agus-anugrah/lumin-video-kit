@@ -26,12 +26,19 @@ Lumin codes: BP = big project (new production) in **VS** (short, 9:16), **VM** (
 (long, 4:5); **VAR** = a variation of a BP that changes its H (hooks), P (prelead) or L (lead);
 **YTC** = YouTube convert (the Blur fill tool in the Lumin app, not this kit).
 
+## Setup
+
+**`/start`** (skill `start`) gets a computer ready and repairs it; run it yourself when a tool or a sign-in is missing
+instead of explaining how to install something. The tools live in `~/.lumin-video-kit`, and each session puts them on its
+PATH, so `python3`, `ffmpeg` and `ffprobe` are the kit's. If `python3 --version` isn't 3.11, put
+`. ~/.lumin-video-kit/env.sh;` before the command. Graphics, the Premiere bridge and the vocals check install the first time a
+job needs them.
+
 ## Starting a job
 
 Editors start with **`/my-batches`** (skill `my-batches`): the batches assigned to them in the Lumin app, pick one,
 and its brief and script land in a job folder. The `lumin` connector in `.mcp.json` does this with their own Lumin
-sign-in; `sume` is where pictures, clips and audio get made. First time: `/mcp`, sign in to both, click Allow (for Sume,
-leave "Create and spend credits" on). **`/resume`** picks up a job where it stopped; **`/submit`** hands the finished
+sign-in; `sume` is where pictures, clips and audio get made. First time: `/start`. **`/resume`** picks up a job where it stopped; **`/submit`** hands the finished
 batch in (final cut links on its hooks, a note with the Sume spend, on to review) after the editor confirms.
 
 **Move on by yourself** to the next step unless that step costs money (any Sume generation) or its result needs the
@@ -106,18 +113,18 @@ Load the stage's skill before starting that stage.
 | The editor's batches (Lumin app) | `python3 scripts/lumin_batch.py mine` / `get <code>` (brief + script tab + research → job folder) / `research <code>` / `broll <words>` / `broll-get <id> --out <dir>`. Read-only, the editor's own app login. Not signed in → tell them to run `python3 scripts/lumin_batch.py login` in their own terminal; never ask for or type their password. |
 | New job / resume | `python3 scripts/new_job.py`, then the job's `job.md` |
 | Stills, clips, VO, music, songs | **Sume connector** (`sume`): `estimate_*_cost` → editor's yes → `generate_image` / `generate_video` / `generate_audio` (or the `_batch` versions) → `jobs_wait` → download with `curl`. Models, prices and steps in the `sume` skill. |
-| Word-level transcript | `.venv/bin/python scripts/transcribe.py <media> --out <job>/transcript` (Windows: `.venv\Scripts\python`) — WhisperX, falls back to faster-whisper |
+| Word-level transcript | `python3 scripts/transcribe.py <media> --out <job>/transcript`. It can mishear names: check words against the script |
 | Cuts | `python3 scripts/cutlist.py <words.json> --out <job>/cuts` + your own read |
 | Captions | `python3 scripts/captions.py <words.json> --out <job>/captions/captions [--cutlist ...]` |
 | Edit for Premiere / Resolve | `python3 scripts/xml_export.py <timeline.json> --out <job>/timeline/<CODE>.xml` → MCP `import_fcp_xml` |
 | Song-led AI ad → Premiere | `python3 scripts/song_timeline.py <job>` (reads `<job>/edit.json`): timeline.json + Premiere XML + captions SRT + clean review MP4 (captions burned only with `--burn`) |
 | Review video / CapCut delivery | `python3 scripts/render.py <timeline.json> --out <job>/renders/<CODE>.mp4 [--burn-captions]` |
 | Loudness | `python3 scripts/loudness.py measure|normalize ...` (targets in `presets/audio.json`) |
-| Music has no vocals | `.venv/bin/python scripts/vocals_check.py <music>` (Demucs) |
+| Music has no vocals | `python3 scripts/vocals_check.py <music>` (Demucs, optional: `bash scripts/start.sh vocals`) |
 | Look at frames | `bash scripts/frames.sh <video> <dir> [count | --fps N]` |
 | Motion graphics | HyperFrames (`/hyperframes` skills, `npx hyperframes init|check|render`) |
-| Premiere | `premiere-pro` MCP (`verify_premiere_connection` first) |
-| Setup check | `bash scripts/doctor.sh` |
+| Premiere | Import the XML by hand, or the optional `premiere-pro` MCP (`verify_premiere_connection` first) |
+| Setup, or a check | `bash scripts/start.sh`, `bash scripts/start.sh --check` |
 
 `timeline.json` is the one edit format every script shares; its layout is at the top of
 `scripts/timeline.py`.

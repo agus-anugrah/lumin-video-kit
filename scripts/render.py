@@ -22,11 +22,12 @@ def esc_path(p: str) -> str:
 
 
 def ffmpeg_bin() -> str:
-    """Homebrew's plain ffmpeg can't burn captions (no libass); its ffmpeg-full can, but is keg-only."""
-    for p in (os.environ.get("LUMIN_FFMPEG"), "/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg",
+    """The kit's own ffmpeg (scripts/start.sh) burns captions. Homebrew's plain one can't (no libass); its ffmpeg-full can."""
+    kit = Path(sys.prefix) / ("Scripts/ffmpeg.exe" if os.name == "nt" else "bin/ffmpeg")
+    for p in (os.environ.get("LUMIN_FFMPEG"), kit, "/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg",
               "/usr/local/opt/ffmpeg-full/bin/ffmpeg"):
         if p and Path(p).exists():
-            return p
+            return str(p)
     return "ffmpeg"
 
 
@@ -89,8 +90,7 @@ def main() -> None:
     vout = base
     if args.burn_captions and tl.get("captions") and not has_subtitles_filter(ff):
         sys.exit("This ffmpeg can't burn in captions (built without libass).\n"
-                 "Mac: brew install ffmpeg-full   (the kit finds it automatically)\n"
-                 "Windows: winget install Gyan.FFmpeg   (the full build has it)\n"
+                 "Run: bash scripts/start.sh   (the kit's own ffmpeg can)\n"
                  "Or render without --burn-captions and import captions.srt in the editing app.")
     if args.burn_captions and tl.get("captions"):
         filters.append(f"[{base}]subtitles='{esc_path(tl['captions'])}'[vsub]")

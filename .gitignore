@@ -2,3 +2,5 @@ jobs/
 .venv/
 .DS_Store
 __pycache__/
+.claude/skills/hyperframes*/
+.agents/

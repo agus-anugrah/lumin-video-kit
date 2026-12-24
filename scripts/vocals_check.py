@@ -7,6 +7,7 @@ quieter than --limit LUFS (default -40, i.e. nothing you'd hear under a voiceove
 no_vocals.wav it wrote can be used as the bed instead.
 """
 import argparse
+import importlib.util
 import subprocess
 import sys
 from pathlib import Path
@@ -23,6 +24,8 @@ def main() -> None:
     args = ap.parse_args()
 
     src = Path(args.music).resolve()
+    if importlib.util.find_spec("demucs") is None:
+        sys.exit("The vocals check isn't installed yet. Run: bash scripts/start.sh vocals   (about 1 GB)")
     out = Path(args.out or src.parent / "demucs")
     subprocess.run([sys.executable, "-m", "demucs", "--two-stems=vocals", "-o", str(out), str(src)],
                    check=True)
